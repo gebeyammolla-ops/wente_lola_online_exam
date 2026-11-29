@@ -1388,10 +1388,10 @@ let p=document.getElementById("password").value;
 }
 
   
-  
-if(role==="Student"){
+  if(role==="Student"){
 
   try {
+
     const response = await fetch(
       "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/clever-responder",
       {
@@ -1411,12 +1411,15 @@ if(role==="Student"){
 
     if(!response.ok || !result.success){
       document.getElementById("msg").innerText =
-        "❌ Login failed! " + (result.error || "Check username and password.");
+        "❌ Login failed! " +
+        (result.error || "Check username and password.");
       clearLoginMessage();
       return;
     }
 
-    const { error } = await supabaseClient.auth.setSession(result.session);
+    const { error } = await supabaseClient.auth.setSession(
+      result.session
+    );
 
     if(error){
       document.getElementById("msg").innerText =
@@ -1426,10 +1429,16 @@ if(role==="Student"){
 
     currentUser = result.username;
 
+    window.studentFullName = result.fullname || result.username;
+    window.studentGrade = result.grade || "";
+
   } catch(error) {
+
     console.error(error);
+
     document.getElementById("msg").innerText =
       "Connection error. Please try again.";
+
     return;
   }
 
