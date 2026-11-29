@@ -983,27 +983,34 @@ showTeachers();
 }
 
 
-  
-  async function addStudent(){
+  async function addStudent() {
 
-  let fullname = document.getElementById("studentFullName").value.trim();
-  let username = document.getElementById("studentUsername").value.trim();
-  let password = document.getElementById("studentPassword").value;
-  let grade = document.getElementById("studentRegGrade").value;
-alert(
-  "Full Name: " + fullname +
-  "\nUsername: " + username +
-  "\nPassword entered: " + (password ? "YES" : "NO") +
-  "\nGrade: " + grade
-);
-return;
+  const form = document.getElementById("studentRegistrationForm");
+
+  const fullnameInput = form.querySelector(
+    'input[placeholder="Enter full name"]'
+  );
+
+  const usernameInput = form.querySelector("#studentUsername");
+  const passwordInput = form.querySelector("#studentPassword");
+  const gradeInput = form.querySelector("#studentRegGrade");
+
+  const fullname = fullnameInput.value.trim();
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value;
+  const grade = gradeInput.value;
+
+  if (!fullname || !username || !password || !grade) {
+    alert("Please fill in all student information.");
+    return;
+  }
 
   try {
 
     const { data: sessionData, error: sessionError } =
       await supabaseClient.auth.getSession();
 
-    if(sessionError || !sessionData.session){
+    if (sessionError || !sessionData.session) {
       alert("Admin login required. Please login again.");
       return;
     }
@@ -1015,7 +1022,8 @@ return;
         headers: {
           "Content-Type": "application/json",
           "apikey": SUPABASE_KEY,
-          "Authorization": "Bearer " + sessionData.session.access_token
+          "Authorization":
+            "Bearer " + sessionData.session.access_token
         },
         body: JSON.stringify({
           fullname: fullname,
@@ -1028,23 +1036,31 @@ return;
 
     const result = await response.json();
 
-    if(!response.ok || !result.success){
-      alert("Student registration failed: " + (result.error || "Unknown error"));
+    if (!response.ok || !result.success) {
+      alert(
+        "Student registration failed: " +
+        (result.error || "Unknown error")
+      );
       return;
     }
 
     document.getElementById("studentMsg").innerText =
       "Student Registered Successfully!";
 
-    document.getElementById("studentFullName").value = "";
-    document.getElementById("studentUsername").value = "";
-    document.getElementById("studentPassword").value = "";
+    fullnameInput.value = "";
+    usernameInput.value = "";
+    passwordInput.value = "";
+
+    alert("Student Registered Successfully!");
 
     showStudents();
 
-  } catch(error) {
+  } catch (error) {
+
     console.error(error);
+
     alert("Connection error. Please try again.");
+
   }
 }
 
