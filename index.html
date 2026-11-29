@@ -1046,35 +1046,44 @@ async function addStudent(){
 
 
   
-function showRegisteredStudents(){
+async function showRegisteredStudents(){
 
-let students=JSON.parse(localStorage.getItem("students")||"[]");
+  let html = "<h3>Registered Students List</h3>";
 
-let html="<h3>Registered Students List</h3>";
+  html += "<table border='1' cellpadding='8' style='border-collapse:collapse;width:100%'>";
+  html += "<tr><th>No</th><th>Username</th><th>Grade</th></tr>";
 
-html+="<table border='1' cellpadding='8' style='border-collapse:collapse;width:100%'>";
-html+="<tr><th>No</th><th>Username</th><th>Grade</th></tr>";
+  const { data: students, error } = await supabaseClient
+    .from("students")
+    .select("*")
+    .order("Created at", { ascending: false });
 
-students.forEach((s,i)=>{
-html+=`<tr>
-<td>${i+1}</td>
-<td>${s.username}</td>
-<td>${s.grade}</td>
-</tr>`;
-});
+  if(error){
+    alert("Could not load students: " + error.message);
+    return;
+  }
 
-html+="</table>";
-let box=document.getElementById("registeredStudentsTable");
+  students.forEach((s,i)=>{
+    html += `<tr>
+      <td>${i+1}</td>
+      <td>${s.Username}</td>
+      <td>${s.Grade}</td>
+    </tr>`;
+  });
 
-if(box.style.display==="block"){
-box.style.display="none";
-return;
+  html += "</table>";
+
+  let box = document.getElementById("registeredStudentsTable");
+
+  if(box.style.display === "block"){
+    box.style.display = "none";
+    return;
+  }
+
+  box.innerHTML = html;
+  box.style.display = "block";
 }
 
-box.innerHTML=html;
-box.style.display="block";
-
-}
 
 
 
