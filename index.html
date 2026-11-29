@@ -1714,6 +1714,11 @@ myQuestions.forEach((q,i)=>{
 html+=`<p><b>${i+1}. ${q.question}</b><br>`;
 html+=`Grade: ${q.grade}<br>`;
 html+=`Subject: ${q.subject}<br>`;
+html+=`Exam Name: ${q.exam_name || q.examName || ""}<br>`;
+html+=`Option A: ${q.option_a || q.A || ""}<br>`;
+html+=`Option B: ${q.option_b || q.B || ""}<br>`;
+html+=`Option C: ${q.option_c || q.C || ""}<br>`;
+html+=`Option D: ${q.option_d || q.D || ""}<br>`;
 html+=`Correct Answer: ${q.correct}<br>`;
 html+=`<button onclick="window.editQuestion(${allQuestions.indexOf(q)})">Edit Question</button>`;
 html+=`<button onclick="deleteQuestion(${allQuestions.indexOf(q)})">Delete Question</button></p>`;
