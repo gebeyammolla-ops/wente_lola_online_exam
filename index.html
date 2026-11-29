@@ -1675,11 +1675,30 @@ try {
 }
 
 
+async function loadQuestions(){
 
-function showMyQuestions(){
+  const { data, error } = await supabaseClient
+    .from("questions")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-let allQuestions=JSON.parse(localStorage.getItem("questions")||"[]");
+  if(error){
+    console.error("Load questions error:", error);
+    return;
+  }
 
+  questions = data || [];
+
+  localStorage.setItem("questions", JSON.stringify(questions));
+}
+  
+
+
+async function showMyQuestions(){
+
+await loadQuestions();
+
+let allQuestions = questions;
 let myQuestions=allQuestions.filter(q=>q.teacher===currentUser);
 
 let html="<h3>My Questions</h3>";
