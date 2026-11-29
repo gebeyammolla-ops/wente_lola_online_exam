@@ -1754,31 +1754,35 @@ document.getElementById("myQuestionStatistics").innerHTML=html;
 
 }
 
+  
 
-  window.editQuestion = function(index){
+window.editQuestion = function(index){
 
-let allQuestions=JSON.parse(localStorage.getItem("questions")||"[]");
+  let allQuestions = JSON.parse(localStorage.getItem("questions") || "[]");
 
-let q=allQuestions[index];
+  let q = allQuestions[index];
 
-if(!q){
-alert("Question not found!");
-return;
-}
+  if(!q){
+    alert("Question not found!");
+    return;
+  }
 
-document.getElementById("qGrade").value=q.grade;
-document.getElementById("qSubject").value=q.subject;
-document.getElementById("question").value=q.question;
-document.getElementById("optA").value=q.A;
-document.getElementById("optB").value=q.B;
-document.getElementById("optC").value=q.C;
-document.getElementById("optD").value=q.D;
-document.getElementById("correct").value=q.correct;
+  document.getElementById("qGrade").value = q.grade || "";
+  document.getElementById("qSubject").value = q.subject || "";
+  document.getElementById("examName").value = q.exam_name || q.examName || "";
+  document.getElementById("question").value = q.question || "";
 
-editingQuestionIndex=index;
+  document.getElementById("optA").value = q.option_a || q.A || "";
+  document.getElementById("optB").value = q.option_b || q.B || "";
+  document.getElementById("optC").value = q.option_c || q.C || "";
+  document.getElementById("optD").value = q.option_d || q.D || "";
 
-document.getElementById("saveMsg").innerText=
-"Edit the question and click Update Question.";
+  document.getElementById("correct").value = q.correct || "A";
+
+  editingQuestionIndex = index;
+
+  document.getElementById("saveMsg").innerText =
+    "Edit the question and click Update Question.";
 
 };
 
