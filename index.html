@@ -1056,7 +1056,6 @@ async function showRegisteredStudents(){
   const { data: students, error } = await supabaseClient
     .from("students")
     .select("*")
-    .order("Created at", { ascending: false });
 
   if(error){
     alert("Could not load students: " + error.message);
