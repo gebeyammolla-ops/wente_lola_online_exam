@@ -1523,7 +1523,8 @@ role==="Admin"?"👨‍💼 Admin Dashboard":role+" Dashboard";
   if(role==="Admin"){
 updateAdminDashboard();
 }
-document.getElementById("welcome").innerText="Welcome "+u+"! Login successful.";
+document.getElementById("welcome").innerText =
+"Welcome " + (role==="Student" ? (window.studentFullName || u) : (role==="Admin" ? currentUser : u)) + "!";
   if(role==="Admin"){
 document.getElementById("adminArea").classList.remove("hidden");
 }else if(role==="Student"){
