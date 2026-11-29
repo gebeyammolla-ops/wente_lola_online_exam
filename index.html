@@ -990,11 +990,13 @@ showTeachers();
   let username = document.getElementById("studentUsername").value.trim();
   let password = document.getElementById("studentPassword").value;
   let grade = document.getElementById("studentRegGrade").value;
-
-  if(!fullname || !username || !password || !grade){
-    alert("Enter full name, username, password and grade");
-    return;
-  }
+alert(
+  "Full Name: " + fullname +
+  "\nUsername: " + username +
+  "\nPassword entered: " + (password ? "YES" : "NO") +
+  "\nGrade: " + grade
+);
+return;
 
   try {
 
