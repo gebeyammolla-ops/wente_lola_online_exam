@@ -984,15 +984,15 @@ showTeachers();
 
 
   
-  
-async function addStudent(){
+  async function addStudent(){
 
-  let username=document.getElementById("studentUsername").value.trim();
-  let password=document.getElementById("studentPassword").value;
-  let grade=document.getElementById("studentRegGrade").value;
+  let fullname = document.getElementById("studentFullName").value.trim();
+  let username = document.getElementById("studentUsername").value.trim();
+  let password = document.getElementById("studentPassword").value;
+  let grade = document.getElementById("studentRegGrade").value;
 
-  if(!username || !password || !grade){
-    alert("Enter student username, password and grade");
+  if(!fullname || !username || !password || !grade){
+    alert("Enter full name, username, password and grade");
     return;
   }
 
@@ -1016,6 +1016,7 @@ async function addStudent(){
           "Authorization": "Bearer " + sessionData.session.access_token
         },
         body: JSON.stringify({
+          fullname: fullname,
           username: username,
           password: password,
           grade: grade
@@ -1033,6 +1034,7 @@ async function addStudent(){
     document.getElementById("studentMsg").innerText =
       "Student Registered Successfully!";
 
+    document.getElementById("studentFullName").value = "";
     document.getElementById("studentUsername").value = "";
     document.getElementById("studentPassword").value = "";
 
