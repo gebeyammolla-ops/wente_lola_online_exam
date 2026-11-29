@@ -1755,12 +1755,9 @@ document.getElementById("myQuestionStatistics").innerHTML=html;
 }
 
   
-
 window.editQuestion = function(index){
 
-  let allQuestions = JSON.parse(localStorage.getItem("questions") || "[]");
-
-  let q = allQuestions[index];
+  let q = questions[index];
 
   if(!q){
     alert("Question not found!");
