@@ -3428,43 +3428,58 @@ document.getElementById("saveMsg").innerText=
 };
 
 
-  
-function updateQuestion(){
+  async function updateQuestion(){
 
-if(editingQuestionIndex===undefined || editingQuestionIndex===-1){
-alert("Please select a question to edit!");
-return;
-}
+  if(editingQuestionIndex === undefined || editingQuestionIndex === -1){
+    alert("Please select a question to edit!");
+    return;
+  }
 
-let allQuestions=JSON.parse(localStorage.getItem("questions")||"[]");
+  let q = questions[editingQuestionIndex];
 
-let q={
-grade:document.getElementById("qGrade").value,
-subject:document.getElementById("qSubject").value,
-question:document.getElementById("question").value,
-A:document.getElementById("optA").value,
-B:document.getElementById("optB").value,
-C:document.getElementById("optC").value,
-D:document.getElementById("optD").value,
-correct:document.getElementById("correct").value
-};
+  if(!q || !q.id){
+    alert("Question ID not found!");
+    return;
+  }
 
-if(!q.question || !q.A || !q.B || !q.C || !q.D){
-alert("Please fill all fields!");
-return;
-}
+  let updated = {
+    grade: document.getElementById("qGrade").value,
+    subject: document.getElementById("qSubject").value,
+    exam_name: document.getElementById("examName").value.trim(),
+    question: document.getElementById("question").value.trim(),
+    option_a: document.getElementById("optA").value.trim(),
+    option_b: document.getElementById("optB").value.trim(),
+    option_c: document.getElementById("optC").value.trim(),
+    option_d: document.getElementById("optD").value.trim(),
+    correct: document.getElementById("correct").value
+  };
 
-allQuestions[editingQuestionIndex]=q;
+  if(!updated.exam_name || !updated.question ||
+     !updated.option_a || !updated.option_b ||
+     !updated.option_c || !updated.option_d){
+    alert("Please fill all fields!");
+    return;
+  }
 
-localStorage.setItem("questions",JSON.stringify(allQuestions));
+  const { error } = await supabaseClient
+    .from("questions")
+    .update(updated)
+    .eq("id", q.id);
 
-editingQuestionIndex=-1;
+  if(error){
+    console.error(error);
+    alert("Update failed: " + error.message);
+    return;
+  }
 
-document.getElementById("saveMsg").innerText=
-"Question updated successfully!";
+  editingQuestionIndex = -1;
 
-showMyQuestions();
+  await loadQuestions();
 
+  document.getElementById("saveMsg").innerText =
+    "Question updated successfully!";
+
+  showMyQuestions();
 }
 
 
