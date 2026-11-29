@@ -1559,41 +1559,80 @@ location.reload();
 let questions = JSON.parse(localStorage.getItem("questions") || "[]");
 
 
-  
-function saveQuestion(){
+  async function saveQuestion(){
 
 let q = {
-grade: document.getElementById("qGrade").value,
-subject: document.getElementById("qSubject").value,
-examName: document.getElementById("examName").value.trim(),
-teacher: currentUser,
-question: document.getElementById("question").value,
-A: document.getElementById("optA").value,
-B: document.getElementById("optB").value,
-C: document.getElementById("optC").value,
-D: document.getElementById("optD").value,
-correct: document.getElementById("correct").value
+  grade: document.getElementById("qGrade").value,
+  subject: document.getElementById("qSubject").value,
+  exam_name: document.getElementById("examName").value.trim(),
+  teacher: currentUser,
+  question: document.getElementById("question").value.trim(),
+  option_a: document.getElementById("optA").value.trim(),
+  option_b: document.getElementById("optB").value.trim(),
+  option_c: document.getElementById("optC").value.trim(),
+  option_d: document.getElementById("optD").value.trim(),
+  correct: document.getElementById("correct").value
 };
 
-if(!q.examName || !q.question || !q.A || !q.B || !q.C || !q.D){
-document.getElementById("saveMsg").innerText="Please enter Exam Name and fill all question fields!";
-return;
+if(!q.exam_name || !q.question || !q.option_a ||
+   !q.option_b || !q.option_c || !q.option_d){
+  document.getElementById("saveMsg").innerText =
+    "Please enter Exam Name and fill all question fields!";
+  return;
 }
 
-console.log("Saved question teacher:",q.teacher,"Current user:",currentUser);
+try {
 
-questions.push(q);
+  const { data: sessionData, error: sessionError } =
+    await supabaseClient.auth.getSession();
 
-localStorage.setItem("questions",JSON.stringify(questions));
+  if(sessionError || !sessionData.session){
+    document.getElementById("saveMsg").innerText =
+      "Please login again.";
+    return;
+  }
 
-document.getElementById("question").value="";
-document.getElementById("optA").value="";
-document.getElementById("optB").value="";
-document.getElementById("optC").value="";
-document.getElementById("optD").value="";
-document.getElementById("correct").value="A";
+  const { data, error } = await supabaseClient
+    .from("questions")
+    .insert([q])
+    .select();
 
-document.getElementById("saveMsg").innerText="Question saved successfully! Enter the next question.";
+  if(error){
+    console.error(error);
+    document.getElementById("saveMsg").innerText =
+      "Question saving failed: " + error.message;
+    return;
+  }
+
+  questions.push({
+    ...q,
+    examName: q.exam_name,
+    A: q.option_a,
+    B: q.option_b,
+    C: q.option_c,
+    D: q.option_d
+  });
+
+  localStorage.setItem("questions", JSON.stringify(questions));
+
+  document.getElementById("question").value = "";
+  document.getElementById("optA").value = "";
+  document.getElementById("optB").value = "";
+  document.getElementById("optC").value = "";
+  document.getElementById("optD").value = "";
+  document.getElementById("correct").value = "A";
+
+  document.getElementById("saveMsg").innerText =
+    "Question saved successfully to Supabase!";
+
+} catch(error) {
+
+  console.error(error);
+
+  document.getElementById("saveMsg").innerText =
+    "Connection error. Please try again.";
+
+}
 
 }
 
