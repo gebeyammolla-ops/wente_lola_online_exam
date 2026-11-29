@@ -1466,7 +1466,7 @@ const result = await response.json();
 
 if(!response.ok || !result.success){
   document.getElementById("msg").innerText =
-    "❌ Login failed! Please check your username and password.";
+    "❌ Teacher Login failed: " + (result.error || JSON.stringify(result));
   clearLoginMessage();
   return;
 }
