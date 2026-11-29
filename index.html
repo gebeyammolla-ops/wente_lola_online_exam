@@ -1693,42 +1693,45 @@ async function loadQuestions(){
 }
   
 
-
 async function showMyQuestions(){
 
-await loadQuestions();
+  await loadQuestions();
 
-let allQuestions = questions;
-let myQuestions=allQuestions.filter(q=>q.teacher===currentUser);
+  let allQuestions = questions;
+  let myQuestions = allQuestions.filter(q => q.teacher === currentUser);
 
-let html="<h3>My Questions</h3>";
+  let html = "<h3>My Questions</h3>";
 
-if(myQuestions.length===0){
+  if(myQuestions.length === 0){
 
-html+="<p>No questions available!</p>";
+    html += "<p>No questions available!</p>";
 
-}else{
+  } else {
 
-myQuestions.forEach((q,i)=>{
+    myQuestions.forEach((q, i) => {
 
-html+=`<p><b>${i+1}. ${q.question}</b><br>`;
-html+=`Grade: ${q.grade}<br>`;
-html+=`Subject: ${q.subject}<br>`;
-html+=`Exam Name: ${q.exam_name || q.examName || ""}<br>`;
-html+=`Option A: ${q.option_a || q.A || ""}<br>`;
-html+=`Option B: ${q.option_b || q.B || ""}<br>`;
-html+=`Option C: ${q.option_c || q.C || ""}<br>`;
-html+=`Option D: ${q.option_d || q.D || ""}<br>`;
-html+=`Correct Answer: ${q.correct}<br>`;
-html+=`<button onclick="window.editQuestion(${allQuestions.indexOf(q)})">Edit Question</button>`;
-html+=`<button onclick="deleteQuestion(${allQuestions.indexOf(q)})">Delete Question</button></p>`;
-html+="<hr>";
+      let questionIndex = questions.findIndex(x => x.id === q.id);
 
-});
+      html += `<p><b>${i + 1}. ${q.question}</b><br>`;
+      html += `Grade: ${q.grade}<br>`;
+      html += `Subject: ${q.subject}<br>`;
+      html += `Exam Name: ${q.exam_name || q.examName || ""}<br>`;
+      html += `Option A: ${q.option_a || q.A || ""}<br>`;
+      html += `Option B: ${q.option_b || q.B || ""}<br>`;
+      html += `Option C: ${q.option_c || q.C || ""}<br>`;
+      html += `Option D: ${q.option_d || q.D || ""}<br>`;
+      html += `Correct Answer: ${q.correct}<br>`;
 
-}
+      html += `<button onclick="window.editQuestion(${questionIndex})">Edit Question</button>`;
+      html += `<button onclick="deleteQuestion(${questionIndex})">Delete Question</button>`;
 
-document.getElementById("myQuestions").innerHTML=html;
+      html += `</p><hr>`;
+
+    });
+
+  }
+
+  document.getElementById("myQuestions").innerHTML = html;
 
 }
 
