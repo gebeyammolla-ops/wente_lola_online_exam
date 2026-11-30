@@ -1,5 +1,6 @@
 
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta name="google-site-verification" content="5C8AzYcKtN_u1ZsExsN9iCuca3Nox6zuh1mwGPcYqGI" />
@@ -2068,9 +2069,8 @@ document.getElementById(targetId).innerHTML=html;
 }
 
 
-
-function TakeExamination(){
-
+async function TakeExamination(){
+  
 let fullName=document.getElementById("studentFullName").value.trim();
 let studentID=document.getElementById("studentID").value.trim();
 
@@ -2123,20 +2123,29 @@ subject:subject
 
 localStorage.setItem("studentExamInfo",JSON.stringify(studentExamInfo));
 
-// Load Exam Questions
-let questions=JSON.parse(localStorage.getItem("questions")||"[]");
+// Load Questions Directly from Supabase
+const { data: questions, error } = await supabaseClient
+.from("questions")
+.select("*")
+.order("created_at",{ascending:false});
 
-let examNames=[...new Set(questions
-.filter(q=>q.grade===grade && q.subject===subject && q.examName)
-.map(q=>q.examName)
+if(error){
+alert("Failed to load questions: "+error.message);
+return;
+}
+
+// Find Exam Names
+let examNames=[...new Set((questions||[])
+.filter(q=>q.grade===grade && q.subject===subject && q.exam_name)
+.map(q=>q.exam_name)
 )];
 
-let latestExamName=examNames[examNames.length-1];
+let latestExamName=examNames[0];
 
-currentExamQuestions=questions.filter(q=>
+currentExamQuestions=(questions||[]).filter(q=>
 q.grade===grade &&
 q.subject===subject &&
-q.examName===latestExamName &&
+q.exam_name===latestExamName &&
 q.teacher
 );
 
@@ -2158,7 +2167,7 @@ return;
 
 document.getElementById("prevQuestionBtn").style.display="inline-block";
 document.getElementById("nextQuestionBtn").style.display="inline-block";
-  document.getElementById("submitExamBtn").style.display="inline-block";
+document.getElementById("submitExamBtn").style.display="inline-block";
 
 startTimer();
 
