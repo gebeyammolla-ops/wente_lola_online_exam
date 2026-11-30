@@ -1776,6 +1776,7 @@ document.getElementById("myQuestionStatistics").innerHTML=html;
     alert("Could not load question!");
     return;
   }
+    alert(JSON.stringify(data));
 
   document.getElementById("qGrade").value = data.grade || "";
   document.getElementById("qSubject").value = data.subject || "";
