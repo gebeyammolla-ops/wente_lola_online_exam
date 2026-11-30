@@ -1767,6 +1767,17 @@ window.editQuestion = function(index){
 
   let q = questions[index];
 
+if(q){
+  q = {
+    ...q,
+    exam_name: q.exam_name,
+    option_a: q.option_a,
+    option_b: q.option_b,
+    option_c: q.option_c,
+    option_d: q.option_d
+  };
+}
+
   if(!q){
     alert("Question not found!");
     return;
