@@ -2186,7 +2186,6 @@ showCurrentQuestion();
 }
 
 
-
 function showCurrentQuestion(){
 
 let q=currentExamQuestions[currentQuestionIndex];
@@ -2196,6 +2195,13 @@ let html="<h3>Question "+(currentQuestionIndex+1)+
 
 html+="<p><b>"+q.question+"</b></p>";
 
+let options={
+A:q.option_a,
+B:q.option_b,
+C:q.option_c,
+D:q.option_d
+};
+
 ["A","B","C","D"].forEach(option=>{
 
 let checked=examAnswers[currentQuestionIndex]===option?"checked":"";
@@ -2204,11 +2210,10 @@ html+=`<label>
 <input type="radio" name="currentAnswer" value="${option}" ${checked}
 onchange="examAnswers[currentQuestionIndex]=this.value"
 style="width:auto">
-${option}. ${q[option]}
+${option}. ${options[option]||""}
 </label><br>`;
 
 });
-
 
 let settings=JSON.parse(localStorage.getItem("examSettings")||"{}");
 
@@ -2218,16 +2223,16 @@ let instructions=settings.instructions||
 document.getElementById("examQuestions").innerHTML=
 "<h3>Exam Instructions</h3><p>"+instructions+"</p>"+html;
 
-
 document.getElementById("prevQuestionBtn").disabled=
 currentQuestionIndex===0;
 
 document.getElementById("nextQuestionBtn").disabled=
 currentQuestionIndex===currentExamQuestions.length-1;
-  
+
 document.getElementById("submitExamBtn").style.display=
 currentQuestionIndex===currentExamQuestions.length-1?
 "inline-block":"none";
+
 }
 
 
