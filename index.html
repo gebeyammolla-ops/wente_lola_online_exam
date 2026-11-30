@@ -2328,6 +2328,7 @@ document.getElementById("submitExamBtn").disabled=true;
 document.getElementById("studentResult").innerText="Saving your result...";
 
 try{
+  console.log("SUBMIT STARTED");
 
 await saveExamResult(grade,subject,score,selected.length);
 
