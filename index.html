@@ -2070,12 +2070,21 @@ document.getElementById(targetId).innerHTML=html;
 
 
 async function TakeExamination(){
-  
+
 let fullName=document.getElementById("studentFullName").value.trim();
 let studentID=document.getElementById("studentID").value.trim();
 
-let students=JSON.parse(localStorage.getItem("students")||"[]");
-let registeredStudent=students.find(s=>s.username===currentUser);
+// Get registered student from Supabase
+const {data:registeredStudent,error:studentError}=await supabaseClient
+.from("students")
+.select("*")
+.eq("username",currentUser)
+.maybeSingle();
+
+if(studentError){
+alert("Failed to load student registration: "+studentError.message);
+return;
+}
 
 if(!registeredStudent){
 alert("Student registration not found!");
@@ -2083,6 +2092,7 @@ return;
 }
 
 let grade=registeredStudent.grade;
+
 document.getElementById("formGrade").value=grade;
 document.getElementById("formGrade").disabled=true;
 
@@ -2123,8 +2133,8 @@ subject:subject
 
 localStorage.setItem("studentExamInfo",JSON.stringify(studentExamInfo));
 
-// Load Questions Directly from Supabase
-const { data: questions, error } = await supabaseClient
+// Load Questions from Supabase
+const {data:questions,error}=await supabaseClient
 .from("questions")
 .select("*")
 .order("created_at",{ascending:false});
@@ -2134,7 +2144,7 @@ alert("Failed to load questions: "+error.message);
 return;
 }
 
-// Find Exam Names
+// Find latest exam
 let examNames=[...new Set((questions||[])
 .filter(q=>q.grade===grade && q.subject===subject && q.exam_name)
 .map(q=>q.exam_name)
