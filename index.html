@@ -2380,6 +2380,9 @@ input.disabled=true;
 
 document.getElementById("prevQuestionBtn").disabled=true;
 document.getElementById("nextQuestionBtn").disabled=true;
+
+}catch(error){
+
 document.getElementById("studentResult").innerText=
 "Result saving failed: "+error.message;
 
