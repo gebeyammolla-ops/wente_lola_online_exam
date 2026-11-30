@@ -284,7 +284,7 @@ font-size:14px;
 <header style="padding:0;background:#123b70;text-align:center;">
 <img src="./file_00000000d4d08210ba25830a8416dd18 (1).png"
 alt="Wonte Lola Secondary School Banner"
-style="width:90%;height:auto;display:block;">
+style="width:100%;height:auto;display:block;">
 </header>
 <div class="box" id="home">
 
@@ -1777,12 +1777,12 @@ window.editQuestion = function(index){
   document.getElementById("examName").value = q.exam_name || q.examName || "";
   document.getElementById("question").value = q.question || "";
 
-  document.getElementById("optA").value = q.option_a || q.A || "";
-  document.getElementById("optB").value = q.option_b || q.B || "";
-  document.getElementById("optC").value = q.option_c || q.C || "";
-  document.getElementById("optD").value = q.option_d || q.D || "";
-
-  document.getElementById("correct").value = q.correct || "A";
+document.getElementById("optA").value = q.option_a ?? q.A ?? "";
+document.getElementById("optB").value = q.option_b ?? q.B ?? "";
+document.getElementById("optC").value = q.option_c ?? q.C ?? "";
+document.getElementById("optD").value = q.option_d ?? q.D ?? "";
+  
+document.getElementById("correct").value = q.correct || "A";
 
   editingQuestionIndex = index;
 
