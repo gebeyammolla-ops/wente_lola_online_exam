@@ -3370,7 +3370,7 @@ const response = await fetch(
     headers: {
   "Content-Type": "application/json",
   "apikey": SUPABASE_KEY,
-  "Authorization": "Bearer " + (await supabaseClient.auth.getSession()).data.session.access_token
+  "Authorization": "Bearer " + SUPABASE_KEY
 },
     body: JSON.stringify(result)
   }
