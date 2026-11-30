@@ -2270,7 +2270,7 @@ let today=new Date().toLocaleDateString();
 
 let submitted=JSON.parse(localStorage.getItem("submittedExams")||"[]");
 
-let examName=selected[0]?.examName || "";
+let examName=selected[0]?.exam_name || selected[0]?.examName || "";
 
 let existing=submitted.find(e=>
 e.student===student&&
@@ -3354,7 +3354,7 @@ let result = {
   section: document.getElementById("studentSection").value.trim(),
   grade: grade,
   subject: subject,
-  examName: currentExamQuestions[0].examName,
+  examName: examName: currentExamQuestions[0].exam_name || currentExamQuestions[0].examName || "",
   score: score,
   total: total,
   percentage: percentage,
@@ -3368,9 +3368,10 @@ const response = await fetch(
   {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
-      "apikey": SUPABASE_KEY
-    },
+  "Content-Type": "application/json",
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + (await supabaseClient.auth.getSession()).data.session.access_token
+},
     body: JSON.stringify(result)
   }
 );
