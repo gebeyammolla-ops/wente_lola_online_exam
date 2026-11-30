@@ -1762,44 +1762,44 @@ document.getElementById("myQuestionStatistics").innerHTML=html;
 
 }
 
-  
-window.editQuestion = function(index){
+  window.editQuestion = async function(index){
+
+  await loadQuestions();
 
   let q = questions[index];
 
-if(q){
-  q = {
-    ...q,
-    exam_name: q.exam_name,
-    option_a: q.option_a,
-    option_b: q.option_b,
-    option_c: q.option_c,
-    option_d: q.option_d
-  };
-}
-
-  if(!q){
+  if(!q || !q.id){
     alert("Question not found!");
     return;
   }
 
-  document.getElementById("qGrade").value = q.grade || "";
-  document.getElementById("qSubject").value = q.subject || "";
-  document.getElementById("examName").value = q.exam_name || q.examName || "";
-  document.getElementById("question").value = q.question || "";
+  const { data, error } = await supabaseClient
+    .from("questions")
+    .select("*")
+    .eq("id", q.id)
+    .single();
 
-document.getElementById("optA").value = q.option_a ?? q.A ?? "";
-document.getElementById("optB").value = q.option_b ?? q.B ?? "";
-document.getElementById("optC").value = q.option_c ?? q.C ?? "";
-document.getElementById("optD").value = q.option_d ?? q.D ?? "";
-  
-document.getElementById("correct").value = q.correct || "A";
+  if(error || !data){
+    alert("Could not load question!");
+    return;
+  }
+
+  document.getElementById("qGrade").value = data.grade || "";
+  document.getElementById("qSubject").value = data.subject || "";
+  document.getElementById("examName").value = data.exam_name || "";
+  document.getElementById("question").value = data.question || "";
+
+  document.getElementById("optA").value = data.option_a || "";
+  document.getElementById("optB").value = data.option_b || "";
+  document.getElementById("optC").value = data.option_c || "";
+  document.getElementById("optD").value = data.option_d || "";
+
+  document.getElementById("correct").value = data.correct || "A";
 
   editingQuestionIndex = index;
 
   document.getElementById("saveMsg").innerText =
     "Edit the question and click Update Question.";
-
 };
 
 
