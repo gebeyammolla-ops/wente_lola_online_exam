@@ -3363,7 +3363,7 @@ let result = {
   date: today,
   teacher_name: currentExamQuestions[0].teacher || ""
 };
-
+console.log("RESULT DATA:", result);
 const response = await fetch(
   "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/save-exam-result",
   {
