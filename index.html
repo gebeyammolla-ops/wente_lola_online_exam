@@ -3377,9 +3377,18 @@ const response = await fetch(
   }
 );
 
-const data = await response.json();
+const responseText = await response.text();
 
-if (!response.ok || !data.success) {
+document.getElementById("studentResult").innerText =
+  "Server response: " + responseText;
+
+if (!response.ok) {
+  throw new Error("HTTP " + response.status + ": " + responseText);
+}
+
+const data = JSON.parse(responseText);
+
+if (!data.success) {
   throw new Error(data.error || "Result saving failed");
 }
 
