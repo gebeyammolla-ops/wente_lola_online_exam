@@ -1555,24 +1555,39 @@ currentUser = profile.full_name || u;
 
 }
 document.getElementById("msg").innerText="✅ Login successful! Welcome.";
+
 document.getElementById("login").classList.add("hidden");
+
 document.getElementById("dashboard").classList.remove("hidden");
+
 document.getElementById("dashTitle").innerText=
 role==="Admin"?"👨‍💼 Admin Dashboard":role+" Dashboard";
-  if(role==="Admin"){
-updateAdminDashboard();
+
+if(role==="Admin"){
+    updateAdminDashboard();
 }
+
 document.getElementById("welcome").innerText =
 "Welcome " + (role==="Student" ? (window.studentFullName || u) : (role==="Admin" ? currentUser : u)) + "!";
-  if(role==="Admin"){
-document.getElementById("adminArea").classList.remove("hidden");
+
+if(role==="Admin"){
+
+    document.getElementById("adminArea").classList.remove("hidden");
+
 }else if(role==="Student"){
-document.getElementById("studentArea").classList.remove("hidden");
+
+    document.getElementById("studentArea").classList.remove("hidden");
+
 }else{
-document.getElementById("staffArea").classList.remove("hidden");
-}if(role==="Student"){
-document.getElementById("studentArea").classList.remove("hidden");
+
+    document.getElementById("staffArea").classList.remove("hidden");
+
+    if(role==="Teacher"){
+        await loadExamSettings();
+    }
+
 }
+
 }
 
 
@@ -2270,9 +2285,21 @@ q.teacher
 currentQuestionIndex=0;
 examAnswers={};
 
-let settings=JSON.parse(localStorage.getItem("examSettings")||"{}");
+// Load Exam Settings from Supabase
+const {data:settingsData,error:settingsError}=await supabaseClient
+.from("exam_settings")
+.select("*")
+.eq("id",1)
+.single();
 
-let instructions=settings.instructions||
+if(settingsError){
+alert("Failed to load exam settings: "+settingsError.message);
+return;
+}
+
+window.currentExamSettings=settingsData;
+
+let instructions=settingsData.instructions ||
 "Read all questions carefully. Choose the correct answer.";
 
 document.getElementById("examQuestions").innerHTML=
@@ -2446,8 +2473,8 @@ score++;
 }
 });
 
-let settings=JSON.parse(localStorage.getItem("examSettings")||"{}");
-let passMark=parseInt(settings.passMark)||50;
+let settings=window.currentExamSettings || {};
+let passMark=parseInt(settings.pass_mark)||50;
 let percentage=(score/selected.length)*100;
 let status=percentage>=passMark?"PASS":"FAIL";
 
@@ -2550,7 +2577,7 @@ function startTimer(){
 
 clearInterval(timerInterval);
 
-let settings=JSON.parse(localStorage.getItem("examSettings")||"{}");
+let settings=window.currentExamSettings || {};
 
 let duration=parseInt(settings.duration)||60;
 
@@ -3820,22 +3847,69 @@ target.innerHTML =
 }
 
 
+async function saveExamSettings(){
 
-  
-function saveExamSettings(){
+try{
 
-let settings={
-duration:document.getElementById("examDuration").value,
-passMark:document.getElementById("passMark").value,
+const settings={
+duration:parseInt(document.getElementById("examDuration").value),
+pass_mark:parseInt(document.getElementById("passMark").value),
 instructions:document.getElementById("examInstructions").value
 };
 
-localStorage.setItem("examSettings",JSON.stringify(settings));
+const {data,error}=await supabaseClient
+.from("exam_settings")
+.update(settings)
+.eq("id",1)
+.select();
+
+if(error){
+alert("Settings save failed: "+error.message);
+return;
+}
 
 document.getElementById("settingsMsg").innerText=
 "Exam settings saved successfully!";
 
+}catch(error){
+alert("Error: "+error.message);
 }
+
+}
+
+
+async function loadExamSettings(){
+
+try{
+
+const {data,error}=await supabaseClient
+.from("exam_settings")
+.select("*")
+.eq("id",1)
+.single();
+
+if(error){
+console.log("Settings load error:",error.message);
+return;
+}
+
+if(data){
+
+document.getElementById("examDuration").value=data.duration;
+
+document.getElementById("passMark").value=data.pass_mark;
+
+document.getElementById("examInstructions").value=data.instructions || "";
+
+}
+
+}catch(error){
+console.log("Settings error:",error.message);
+}
+
+}
+  
+  
   window.editQuestion = function(index){
 
 let allQuestions=JSON.parse(localStorage.getItem("questions")||"[]");
