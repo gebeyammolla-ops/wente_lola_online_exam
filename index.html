@@ -3070,27 +3070,13 @@ document.getElementById("adminResultsTable").innerHTML=html;
 
 
 
-  
-function deleteAdminExamResult(studentID,grade,section,subject){
+  async function deleteAdminExamResult(studentID,grade,section,subject){
 
 if(!confirm("Are you sure you want to delete all examination results for this student and subject?")){
 return;
 }
 
-let results=JSON.parse(localStorage.getItem("examResults")||"[]");
-
-results=results.filter(r=>
-!(r.studentID===studentID &&
-r.grade===grade &&
-r.section===section &&
-r.subject===subject)
-);
-
-localStorage.setItem("examResults",JSON.stringify(results));
-
-alert("Examination results deleted successfully!");
-
-filterAdminResults();
+alert("Cloud delete function is not ready yet. No results have been deleted.");
 
 }
 
@@ -3360,6 +3346,7 @@ throw new Error(data.error || "Could not load results");
 const rows = data.results || data.data || data.result || [];
 
 const results = rows.map(r=>({
+  id:r.id,
 student:r.student_username || "",
 studentName:r.Student_Name || "",
 studentID:r.Student_ID || "",
