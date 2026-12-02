@@ -440,12 +440,14 @@ style="width:100%;height:auto;display:block;">
 }
 
 
-    
+    /* UNIFORM PAGE WIDTH */
 @media (max-width: 600px) {
+
   body {
-    width: 82%;
-    max-width: 92%;
-    margin: 0 auto;
+    width: 90% !important;
+    max-width: 90% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box;
   }
 
   header,
@@ -457,12 +459,15 @@ style="width:100%;height:auto;display:block;">
   #staffArea,
   #studentArea,
   footer {
+    width: 100% !important;
+    max-width: 100% !important;
     box-sizing: border-box;
-    max-width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
 
   header img {
-    width: 100%;
+    width: 100% !important;
   }
 }
 
