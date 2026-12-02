@@ -3846,27 +3846,46 @@ target.innerHTML =
 
 }
 
-
 async function saveExamSettings(){
 
 try{
 
+// Get previous settings
+const {data:oldSettings,error:loadError}=await supabaseClient
+.from("exam_settings")
+.select("instructions")
+.eq("id",1)
+.single();
+
+if(loadError){
+alert("Could not load previous instructions: "+loadError.message);
+return;
+}
+
+let newInstructions=document.getElementById("examInstructions").value.trim();
+
+// Keep previous instructions if the input is empty
+if(newInstructions===""){
+newInstructions=oldSettings.instructions || "";
+}
+
 const settings={
 duration:parseInt(document.getElementById("examDuration").value),
 pass_mark:parseInt(document.getElementById("passMark").value),
-instructions:document.getElementById("examInstructions").value
+instructions:newInstructions
 };
 
-const {data,error}=await supabaseClient
+const {error}=await supabaseClient
 .from("exam_settings")
 .update(settings)
-.eq("id",1)
-.select();
+.eq("id",1);
 
 if(error){
 alert("Settings save failed: "+error.message);
 return;
 }
+
+document.getElementById("examInstructions").value=newInstructions;
 
 document.getElementById("settingsMsg").innerText=
 "Exam settings saved successfully!";
