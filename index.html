@@ -1736,21 +1736,37 @@ async function loadQuestions(){
 
   localStorage.setItem("questions", JSON.stringify(questions));
 }
-  
+
+
 async function showMyQuestions(){
 
   await loadQuestions();
 
-  let allQuestions = questions;
+  let selectedGrade =
+    document.getElementById("myQuestionsGrade").value;
 
-  let selectedGrade = document.getElementById("myQuestionsGrade").value;
-  let selectedSubject = document.getElementById("myQuestionsSubject").value;
+  let selectedSubject =
+    document.getElementById("myQuestionsSubject").value;
 
-  let myQuestions = allQuestions.filter(q => {
+  let myQuestions = questions.filter(q => {
 
-    return q.teacher === currentUser &&
-      (selectedGrade === "" || String(q.grade) === selectedGrade) &&
-      (selectedSubject === "" || q.subject === selectedSubject);
+    let teacherMatch =
+      String(q.teacher || "").trim().toLowerCase() ===
+      String(currentUser || "").trim().toLowerCase();
+
+    let questionGrade =
+      String(q.grade || "").replace(/\D/g, "");
+
+    let gradeMatch =
+      selectedGrade === "" ||
+      questionGrade === selectedGrade;
+
+    let subjectMatch =
+      selectedSubject === "" ||
+      String(q.subject || "").trim().toLowerCase() ===
+      selectedSubject.trim().toLowerCase();
+
+    return teacherMatch && gradeMatch && subjectMatch;
 
   });
 
@@ -1764,7 +1780,8 @@ async function showMyQuestions(){
 
     myQuestions.forEach((q, i) => {
 
-      let questionIndex = questions.findIndex(x => x.id === q.id);
+      let questionIndex =
+        questions.findIndex(x => x.id === q.id);
 
       html += `<p><b>${i + 1}. ${q.question}</b><br>`;
       html += `Grade: ${q.grade}<br>`;
@@ -1779,7 +1796,7 @@ async function showMyQuestions(){
       html += `<button onclick="window.editQuestion(${questionIndex})">Edit Question</button>`;
       html += `<button onclick="deleteQuestion(${questionIndex})">Delete Question</button>`;
 
-      html += `</p><hr>`;
+      html += "</p><hr>";
 
     });
 
