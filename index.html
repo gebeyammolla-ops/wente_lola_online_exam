@@ -2366,6 +2366,25 @@ showCurrentQuestion();
 }
 
 
+function getChoiceText(q, answer){
+
+if(!answer || answer==="No Answer"){
+return "No Answer";
+}
+
+let key=String(answer).trim().toLowerCase();
+
+let match=key.match(/(?:option[_-]?)?([abcd])$/);
+
+if(match){
+let letter=match[1];
+return q["option_"+letter] || q[letter.toUpperCase()] || "Choice text unavailable";
+}
+
+return q[answer] || answer;
+
+}
+
 
    
 async function submitRealExam(){
@@ -2399,8 +2418,8 @@ let reviewHTML="<h3>Exam Review</h3>";
 existing.questions.forEach((q,i)=>{
 let chosen=existing.answers[i]||"No Answer";
 reviewHTML+=`<p><b>${i+1}. ${q.question}</b></p>`;
-reviewHTML+=`<p>Your Answer: ${chosen} - ${chosen==="No Answer"?"No Answer":q[chosen]}</p>`;
-reviewHTML+=`<p>Correct Answer: ${q.correct} - ${q[q.correct]}</p><hr>`;
+reviewHTML+=`<p>Your Answer: ${chosen} - ${chosen==="No Answer"?"No Answer":getChoiceText(q,chosen)}</p>`;
+reviewHTML+=`<p>Correct Answer: ${q.correct} - ${getChoiceText(q,q.correct)}</p><hr>`;
 });
 
 let review=document.getElementById("examReview");
