@@ -295,179 +295,127 @@ font-size:14px;
 </head>
 <body>
 
-
-  
-<section id="schoolWelcome" style="
-background:#f4f8ff;
-padding:22px 15px;
-text-align:center;
-">
-
-<h1 style="color:#123b70;margin:5px 0;">
-Wonte Lola Secondary School
-</h1>
-
-<h3 style="color:#1976d2;margin:8px 0;">
-Welcome to Our School
-</h3>
-
-<p style="line-height:1.8;color:#333;">
-Welcome to Wonte Lola Secondary School.
-We are committed to quality education,
-student achievement and a better future.
-</p>
-
-</section>
-
-
-  
 <header style="padding:0;background:#123b70;text-align:center;">
 <img src="./file_00000000d4d08210ba25830a8416dd18 (1).png"
 alt="Wonte Lola Secondary School Banner"
 style="width:100%;height:auto;display:block;">
+  
 </header>
 
+<style>
+#schoolMenu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: #eaf2fc;
+}
 
+#schoolMenu button {
+  flex: 1 1 20%;
+  min-width: 75px;
+  max-width: 150px;
+  padding: 12px 5px;
+  border: none;
+  border-radius: 8px;
+  background: #123b70;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#schoolMenu button.active {
+  background: #f0a629;
+  color: #123b70;
+}
+
+.school-section {
+  display: none;
+  padding: 22px 16px;
+  margin: 12px;
+  border-radius: 12px;
+  background: #f4f8ff;
+  text-align: center;
+  border: 1px solid #d5e3f5;
+}
+
+.school-section.show {
+  display: block;
+}
+</style>
+
+<nav id="schoolMenu">
+
+<button onclick="toggleSchoolSection('schoolWelcome',this)">
+🏠 Home
+</button>
+
+<button onclick="toggleSchoolSection('aboutSchool',this)">
+🏫 About
+</button>
+
+<button onclick="toggleSchoolSection('schoolNews',this)">
+📰 News
+</button>
+
+<button onclick="toggleSchoolSection('contactSchool',this)">
+☎ Contact Us
+</button>
+
+</nav>
+
+<section id="schoolWelcome" class="school-section">
+<h2>Welcome to Wonte Lola Secondary School</h2>
+<p>Welcome to our school website.</p>
+<p>Quality Education • Student Achievement • Better Future</p>
+</section>
+
+<section id="aboutSchool" class="school-section">
+<h2>About Our School</h2>
+<p>Wonte Lola Secondary School is committed to quality education and student achievement.</p>
+<h3>Our Vision</h3>
+<p>To become a center of excellence in education.</p>
+<h3>Our Mission</h3>
+<p>To develop knowledge, skills, creativity and responsible citizenship.</p>
+</section>
+
+<section id="schoolNews" class="school-section">
+<h2>News & Announcements</h2>
+<p>Important school announcements and updates will be published here.</p>
+</section>
+
+<section id="contactSchool" class="school-section">
+<h2>Contact Us</h2>
+<p>Wonte Lola Secondary School</p>
+<p>Lanfero Woreda, Silte Zone, Ethiopia</p>
+</section>
+
+<script>
+function toggleSchoolSection(sectionId, button) {
+
+  const sections = document.querySelectorAll(".school-section");
+  const buttons = document.querySelectorAll("#schoolMenu button");
+  const selected = document.getElementById(sectionId);
+
+  const wasOpen = selected.classList.contains("show");
+
+  sections.forEach(section => {
+    section.classList.remove("show");
+  });
+
+  buttons.forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  if (!wasOpen) {
+    selected.classList.add("show");
+    button.classList.add("active");
+  }
+}
+</script>
   
-<section id="aboutSchool" style="
-padding:25px 18px;
-background:#ffffff;
-text-align:center;
-">
-
-<h2 style="color:#123b70;">
-About Our School
-</h2>
-
-<p style="line-height:1.9;color:#444;">
-Wonte Lola Secondary School is committed to
-providing quality education and creating
-a supportive learning environment for all students.
-</p>
-
-<h3 style="color:#1976d2;">
-Our Vision
-</h3>
-
-<p>
-To become a center of excellence in education
-and student achievement.
-</p>
-
-<h3 style="color:#1976d2;">
-Our Mission
-</h3>
-
-<p>
-To provide quality education, develop knowledge,
-skills, creativity and responsible citizenship.
-</p>
-
-</section>
-
-  <section id="schoolNews" style="
-padding:25px 18px;
-background:#f4f8ff;
-">
-
-<h2 style="text-align:center;color:#123b70;">
-News & Announcements
-</h2>
-
-<div style="
-background:white;
-padding:15px;
-margin:12px 0;
-border-left:5px solid #1976d2;
-border-radius:8px;
-">
-
-<h3 style="color:#1976d2;">School Announcements</h3>
-
-<p>
-Important school announcements and updates
-will be published here.
-</p>
-
-</div>
-
-<div style="
-background:white;
-padding:15px;
-margin:12px 0;
-border-left:5px solid #1976d2;
-border-radius:8px;
-">
-
-<h3 style="color:#1976d2;">Latest News</h3>
-
-<p>
-Stay informed about school activities,
-educational programs and student achievements.
-</p>
-
-</div>
-
-</section>
-
-
-  <section id="academicDepartments" style="
-padding:25px 18px;
-background:#ffffff;
-text-align:center;
-">
-
-<h2 style="color:#123b70;">
-Academic Departments
-</h2>
-
-<p style="color:#555;">
-Our school provides education in different subjects.Like,
-</p>
-
-<div style="
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
-gap:12px;
-">
-
-<div style="background:#f4f8ff;padding:15px;border-radius:10px;">
-📘 Mathematics
-</div>
-
-<div style="background:#f4f8ff;padding:15px;border-radius:10px;">
-💻 ICT
-</div>
-
-<div style="background:#f4f8ff;padding:15px;border-radius:10px;">
-🔬 Physics
-</div>
-
-<div style="background:#f4f8ff;padding:15px;border-radius:10px;">
-🧪 Chemistry
-</div>
-
-<div style="background:#f4f8ff;padding:15px;border-radius:10px;">
-🧬 Biology
-</div>
-
-<div style="background:#f4f8ff;padding:15px;border-radius:10px;">
-🌍 Geography
-</div>
-
-<div style="background:#f4f8ff;padding:15px;border-radius:10px;">
-📖 History
-</div>
-
-<div style="background:#f4f8ff;padding:15px;border-radius:10px;">
-📝 English
-</div>
-
-</div>
-
-</section>
-
-
 
   
 <div class="box" id="home">
