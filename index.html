@@ -726,14 +726,50 @@ style="background:#e8f5e9;padding:18px;border-radius:12px;margin-bottom:18px">
 
 <button onclick="saveQuestion()">💾 Save Question</button>
 <button onclick="updateQuestion()">✏️ Update Question</button>
-<button onclick="showMyQuestions()">📚 My Questions</button>
-<button onclick="showTeacherQuestionStatistics()">📊 My Question Statistics</button>
+<button onclick="
+let p=document.getElementById('myQuestionsSection');
+p.style.display=p.style.display==='none'?'block':'none';
+if(p.style.display==='block') showMyQuestions();
+">📚 My Questions</button>
 
-<div id="myQuestionStatistics"></div>
-<div id="myQuestions"></div>
-<p id="saveMsg"></p>
+<button onclick="
+let p=document.getElementById('myQuestionStatisticsSection');
+p.style.display=p.style.display==='none'?'block':'none';
+if(p.style.display==='block') showTeacherQuestionStatistics();
+">📊 My Question Statistics</button>
 
+<div id="myQuestionsSection" style="display:none;">
+
+    <label>Grade:</label>
+    <select id="myQuestionsGrade" onchange="showMyQuestions()">
+        <option value="">All Grades</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+        <option value="11">Grade 11</option>
+        <option value="12">Grade 12</option>
+    </select>
+
+    <label>Subject:</label>
+    <select id="myQuestionsSubject" onchange="showMyQuestions()">
+        <option value="">All Subjects</option>
+        <option value="ICT">ICT</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="English">English</option>
+        <option value="Physics">Physics</option>
+        <option value="Chemistry">Chemistry</option>
+        <option value="Biology">Biology</option>
+        <option value="Geography">Geography</option>
+        <option value="History">History</option>
+    </select>
+
+    <div id="myQuestions"></div>
 </div>
+
+<div id="myQuestionStatisticsSection" style="display:none;">
+    <div id="myQuestionStatistics"></div>
+</div>
+
+<p id="saveMsg"></p>
 <!-- Teacher Statistics -->
 <div style="background:#f3e5f5;padding:18px;border-radius:12px;margin-bottom:18px">
 <button onclick="document.getElementById('teacherStatisticsPanelTeacherContent').classList.toggle('hidden')">
@@ -1701,13 +1737,22 @@ async function loadQuestions(){
   localStorage.setItem("questions", JSON.stringify(questions));
 }
   
-
 async function showMyQuestions(){
 
   await loadQuestions();
 
   let allQuestions = questions;
-  let myQuestions = allQuestions.filter(q => q.teacher === currentUser);
+
+  let selectedGrade = document.getElementById("myQuestionsGrade").value;
+  let selectedSubject = document.getElementById("myQuestionsSubject").value;
+
+  let myQuestions = allQuestions.filter(q => {
+
+    return q.teacher === currentUser &&
+      (selectedGrade === "" || String(q.grade) === selectedGrade) &&
+      (selectedSubject === "" || q.subject === selectedSubject);
+
+  });
 
   let html = "<h3>My Questions</h3>";
 
