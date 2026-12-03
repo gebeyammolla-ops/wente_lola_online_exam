@@ -438,6 +438,100 @@ style="width:100%;height:auto;display:block;">
 .school-section.show {
   display: block;
 }
+
+
+.welcome-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 350px minmax(200px, 1fr);
+  gap: 20px;
+  align-items: center;
+  width: 95%;
+  max-width: 1200px;
+  margin: 25px auto;
+}
+
+.login-center {
+  grid-column: 2;
+  width: 100%;
+}
+
+.login-center #home,
+.login-center #login {
+  width: 100%;
+  max-width: 350px;
+  margin: 10px auto;
+  box-sizing: border-box;
+}
+
+.message-panel {
+  height: 430px;
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid #d5e3f5;
+  border-radius: 12px;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #f4f8ff;
+}
+
+.message-panel h2 {
+  color: #123b70;
+  font-size: 25px;
+  margin: 8px 0 18px;
+}
+
+.message-window {
+  height: 340px;
+  overflow: hidden;
+}
+
+.message-track {
+  animation: scrollMessages 35s linear infinite;
+}
+
+.message-track p {
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.7;
+  padding: 8px 4px;
+  margin: 8px 0;
+  border-bottom: 1px solid #d5e3f5;
+}
+
+.message-panel:hover .message-track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollMessages {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (max-width: 900px) {
+  .welcome-layout {
+    display: block;
+    width: 100%;
+  }
+
+  .message-panel {
+    display: none;
+  }
+
+  .login-center {
+    width: 100%;
+  }
+}
+
+body:has(#dashboard:not(.hidden)) .message-panel {
+  display: none;
+}
+
+
+
   
 </style>
 
@@ -572,25 +666,124 @@ function toggleSchoolSection(sectionId, button) {
   
 
   
-<div class="box" id="home">
+<div class="welcome-layout">
 
-<h2>Welcome to Wonte Lola Secondary School</h2>
+  <!-- LEFT: ENGLISH -->
+  <div class="message-panel">
+    <h2>WELCOME</h2>
+    <div class="message-window">
+      <div class="message-track">
+        <p>Education is the key to success.</p>
+        <p>Knowledge gives you power.</p>
+        <p>Believe in yourself and your abilities.</p>
+        <p>Every day is a new chance to learn.</p>
+        <p>Hard work leads to success.</p>
+        <p>Read more, learn more, achieve more.</p>
+        <p>Your future begins with education.</p>
+        <p>Never stop asking questions.</p>
+        <p>Great achievements start with small steps.</p>
+        <p>Be disciplined and responsible.</p>
+        <p>Education is the key to success.</p>
+        <p>Knowledge gives you power.</p>
+        <p>Believe in yourself and your abilities.</p>
+        <p>Every day is a new chance to learn.</p>
+        <p>Hard work leads to success.</p>
+        <p>Read more, learn more, achieve more.</p>
+        <p>Your future begins with education.</p>
+        <p>Never stop asking questions.</p>
+        <p>Great achievements start with small steps.</p>
+        <p>Be disciplined and responsible.</p>
+      </div>
+    </div>
+  </div>
 
-<p>Select your account type to continue</p>
+  <!-- CENTER: LOGIN -->
+  <div class="login-center">
 
-<button onclick="showLogin('Admin')">
-👨‍💼 Admin Login
-</button>
+    <div class="box" id="home">
 
-<button onclick="showLogin('Teacher')">
-👨‍🏫 Teacher Login
-</button>
+      <h2>Welcome to Wonte Lola Secondary School</h2>
 
-<button onclick="showLogin('Student')">
-🎓 Student Login
-</button>
+      <p>Select your account type to continue</p>
+
+      <button onclick="showLogin('Admin')">
+      👨‍💼 Admin Login
+      </button>
+
+      <button onclick="showLogin('Teacher')">
+      👨‍🏫 Teacher Login
+      </button>
+
+      <button onclick="showLogin('Student')">
+      🎓 Student Login
+      </button>
+
+    </div>
+
+    <div class="box hidden" id="login">
+
+      <h2 id="loginTitle"></h2>
+
+      <p>Please enter your login credentials</p>
+
+      <input id="username"
+      placeholder="Enter Username"
+      autocomplete="username">
+
+      <div style="position:relative;">
+        <input id="password"
+        type="password"
+        placeholder="Enter Password"
+        autocomplete="current-password"
+        style="width:100%;box-sizing:border-box;padding-right:45px;">
+
+        <span onclick="togglePassword()"
+        style="position:absolute;right:15px;top:50%;transform:translateY(-50%);cursor:pointer;">
+        👁️
+        </span>
+      </div>
+
+      <button onclick="login()">Login</button>
+
+      <button onclick="goHome()">← Back</button>
+
+      <p id="msg"></p>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT: AMHARIC -->
+  <div class="message-panel">
+    <h2>እንኳን ደህና መጡ</h2>
+    <div class="message-window">
+      <div class="message-track" dir="rtl">
+        <p>ትምህርት የስኬት ቁልፍ ነው።</p>
+        <p>እውቀት ኃይል ይሰጣል።</p>
+        <p>በራስህና በችሎታህ እመን።</p>
+        <p>እያንዳንዱ ቀን አዲስ የመማር ዕድል ነው።</p>
+        <p>ጠንክሮ መሥራት ወደ ስኬት ያደርሳል።</p>
+        <p>ብዙ አንብብ፣ ብዙ ተማር፣ ብዙ አሳካ።</p>
+        <p>የወደፊት ሕይወትህ በትምህርት ይጀምራል።</p>
+        <p>ጥያቄ መጠየቅን አታቋርጥ።</p>
+        <p>ታላቅ ስኬት በትንሽ እርምጃ ይጀምራል።</p>
+        <p>ሥርዓትና ኃላፊነት ይኑርህ።</p>
+        <p>ትምህርት የስኬት ቁልፍ ነው።</p>
+        <p>እውቀት ኃይል ይሰጣል።</p>
+        <p>በራስህና በችሎታህ እመን።</p>
+        <p>እያንዳንዱ ቀን አዲስ የመማር ዕድል ነው።</p>
+        <p>ጠንክሮ መሥራት ወደ ስኬት ያደርሳል።</p>
+        <p>ብዙ አንብብ፣ ብዙ ተማር፣ ብዙ አሳካ።</p>
+        <p>የወደፊት ሕይወትህ በትምህርት ይጀምራል።</p>
+        <p>ጥያቄ መጠየቅን አታቋርጥ።</p>
+        <p>ታላቅ ስኬት በትንሽ እርምጃ ይጀምራል።</p>
+        <p>ሥርዓትና ኃላፊነት ይኑርህ።</p>
+      </div>
+    </div>
+  </div>
 
 </div>
+
 
 
 <div class="box hidden" id="login">
