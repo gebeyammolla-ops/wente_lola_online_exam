@@ -1112,6 +1112,7 @@ style="background:#e3f2fd;padding:18px;border-radius:12px;margin-bottom:18px">
 
 <hr>
 </div>
+
 <button onclick="document.getElementById('studentRegistrationForm').classList.toggle('hidden')">
 👨‍🎓 Student Registration
 </button>
@@ -1138,12 +1139,23 @@ style="background:#e3f2fd;padding:18px;border-radius:12px;margin-bottom:18px">
 <option>Grade 12</option>
 </select>
 
+<label>Student Section</label>
+<input id="studentRegSection" placeholder="Enter section (e.g. A)">
+
+<label>Sex</label>
+<select id="studentSex">
+<option value="">Select Sex</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+
 <button onclick="addStudent()">Register Student</button>
 <p id="studentMsg"></p>
 <div id="studentList"></div>
 
 <hr>
 </div>
+
 
   <button onclick="document.getElementById('adminSecurity').classList.toggle('hidden')">
 🔐 Admin Security
@@ -1573,8 +1585,7 @@ showTeachers();
 
 }
 
-
-  async function addStudent() {
+async function addStudent() {
 
   const form = document.getElementById("studentRegistrationForm");
 
@@ -1585,13 +1596,17 @@ showTeachers();
   const usernameInput = form.querySelector("#studentUsername");
   const passwordInput = form.querySelector("#studentPassword");
   const gradeInput = form.querySelector("#studentRegGrade");
+  const sectionInput = form.querySelector("#studentRegSection");
+  const sexInput = form.querySelector("#studentSex");
 
   const fullname = fullnameInput.value.trim();
   const username = usernameInput.value.trim();
   const password = passwordInput.value;
   const grade = gradeInput.value;
+  const section = sectionInput.value.trim();
+  const sex = sexInput.value;
 
-  if (!fullname || !username || !password || !grade) {
+  if (!fullname || !username || !password || !grade || !section || !sex) {
     alert("Please fill in all student information.");
     return;
   }
@@ -1620,7 +1635,9 @@ showTeachers();
           fullname: fullname,
           username: username,
           password: password,
-          grade: grade
+          grade: grade,
+          section: section,
+          sex: sex
         })
       }
     );
@@ -1641,6 +1658,8 @@ showTeachers();
     fullnameInput.value = "";
     usernameInput.value = "";
     passwordInput.value = "";
+    sectionInput.value = "";
+    sexInput.value = "";
 
     alert("Student Registered Successfully!");
 
@@ -1654,6 +1673,7 @@ showTeachers();
 
   }
 }
+
 
 
 
