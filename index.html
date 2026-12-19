@@ -4468,8 +4468,11 @@ alert("Could not load previous instructions: "+loadError.message);
 return;
 }
 
-let newInstructions=document.getElementById("examInstructions").value.trim();
-
+let newInstructions=document.getElementById("examInstructions").value
+.split("\n")
+.map(line=>line.trim())
+.filter(line=>line!=="")
+.join("\n");
 // Keep previous instructions if the input is empty
 if(newInstructions===""){
 newInstructions=oldSettings.instructions || "";
