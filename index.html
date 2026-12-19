@@ -2886,10 +2886,15 @@ let instructions = settingsData.instructions ||
 "Read all questions carefully. Choose the correct answer.";
 
 // Show instructions only
-document.getElementById("examQuestions").innerHTML =
-"<h3>Exam Instructions</h3><p></p><h3>Questions begin in: <span id='instructionCountdown'>03:00</span></h3>";
+let instructionsHTML = instructions
+.split(/\n/)
+.map(line => "<p>" + line + "</p>")
+.join("");
 
-document.getElementById("examQuestions").querySelector("p").textContent = instructions;
+document.getElementById("examQuestions").innerHTML =
+"<h3>Exam Instructions</h3>" +
+instructionsHTML +
+"<h3>Questions begin in: <span id='instructionCountdown'>03:00</span></h3>";
 
 document.getElementById("timer").innerText = "";
 
