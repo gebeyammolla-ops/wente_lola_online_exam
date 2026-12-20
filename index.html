@@ -2408,7 +2408,7 @@ document.getElementById("myQuestionStatistics").innerHTML=html;
     alert("Could not load question!");
     return;
   }
-    alert(JSON.stringify(data));
+    alert(Object.keys(data).join(", "));
 
   document.getElementById("qGrade").value = data.grade || "";
   document.getElementById("qSubject").value = data.subject || "";
