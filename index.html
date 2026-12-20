@@ -1110,7 +1110,9 @@ style="background:#fff3e0;padding:18px;border-radius:12px;margin-bottom:18px">
 
 </div>
 
-<hr><button onclick="document.getElementById('teacherRegistrationForm').classList.toggle('hidden')">
+
+<hr>
+<button onclick="document.getElementById('teacherRegistrationForm').classList.toggle('hidden')">
 👨‍🏫 Teacher Registration
 </button>
 
@@ -1122,6 +1124,32 @@ style="background:#e3f2fd;padding:18px;border-radius:12px;margin-bottom:18px">
 <label>Teacher Username</label>
 <input id="teacherUsername" placeholder="Enter username">
 
+<label>Full Name</label>
+<input id="teacherFullName" placeholder="Enter full name">
+
+<label>Sex</label>
+<select id="teacherSex">
+<option value="">Select Sex</option>
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+
+<label>Subject</label>
+<select id="teacherSubject">
+<option value="">Select Subject</option>
+<option value="ICT">ICT</option>
+<option value="Mathematics">Mathematics</option>
+<option value="English">English</option>
+<option value="Physics">Physics</option>
+<option value="Chemistry">Chemistry</option>
+<option value="Biology">Biology</option>
+<option value="Geography">Geography</option>
+<option value="History">History</option>
+</select>
+
+<label>Phone Number</label>
+<input id="teacherPhone" type="tel" placeholder="Enter phone number">
+
 <label>Teacher Password</label>
 <input id="teacherPassword" type="password" placeholder="Enter password">
 
@@ -1130,6 +1158,7 @@ style="background:#e3f2fd;padding:18px;border-radius:12px;margin-bottom:18px">
 
 <hr>
 </div>
+
 
 <button onclick="document.getElementById('studentRegistrationForm').classList.toggle('hidden')">
 👨‍🎓 Student Registration
@@ -1486,14 +1515,17 @@ box.style.display="block";
 
   
 async function addTeacher(){
+let username = document.getElementById("teacherUsername").value.trim();
+let fullName = document.getElementById("teacherFullName").value.trim();
+let sex = document.getElementById("teacherSex").value;
+let subject = document.getElementById("teacherSubject").value;
+let phone = document.getElementById("teacherPhone").value.trim();
+let password = document.getElementById("teacherPassword").value;
 
-  let username = document.getElementById("teacherUsername").value.trim();
-  let password = document.getElementById("teacherPassword").value;
-
-  if(!username || !password){
-    alert("Enter teacher username and password");
-    return;
-  }
+  if(!username || !fullName || !sex || !subject || !phone || !password){
+  alert("Please fill in all teacher registration fields");
+  return;
+}
 
   document.getElementById("teacherMsg").innerText = "Registering...";
 
@@ -1520,10 +1552,13 @@ async function addTeacher(){
           "Authorization": "Bearer " + session.access_token
         },
         body: JSON.stringify({
-          username: username,
-          password: password,
-          full_name: username
-        })
+  username: username,
+  password: password,
+  full_name: fullName,
+  sex: sex,
+  subject: subject,
+  phone: phone
+})
       }
     );
 
@@ -1540,6 +1575,10 @@ async function addTeacher(){
 
     document.getElementById("teacherUsername").value = "";
     document.getElementById("teacherPassword").value = "";
+    document.getElementById("teacherFullName").value = "";
+document.getElementById("teacherSex").value = "";
+document.getElementById("teacherSubject").value = "";
+document.getElementById("teacherPhone").value = "";
 
   } catch(error) {
 
