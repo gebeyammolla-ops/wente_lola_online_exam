@@ -1864,21 +1864,51 @@ if(questionError){
 let questions = questionData || [];
 window.adminQuestions = questions;
 
-let results = JSON.parse(localStorage.getItem("examResults") || "[]");
-let teachers = JSON.parse(localStorage.getItem("teachers") || "[]");
-let students = JSON.parse(localStorage.getItem("students") || "[]");
+const {data: studentsData, error: studentsError} = await supabaseClient
+.from("students")
+.select("username");
+
+if(studentsError){
+  alert("Students loading failed: " + studentsError.message);
+  return;
+}
+
+const {data: teachersData, error: teachersError} = await supabaseClient
+.from("teacher_accounts")
+.select("username");
+
+if(teachersError){
+  alert("Teachers loading failed: " + teachersError.message);
+  return;
+}
+
+const {data: resultsData, error: resultsError} = await supabaseClient
+.from("exam_results")
+.select("student_username, subject");
+
+if(resultsError){
+  alert("Exam results loading failed: " + resultsError.message);
+  return;
+}
+
+let students = studentsData || [];
+let teachers = teachersData || [];
+let results = resultsData || [];
 
 document.getElementById("totalStudents").innerText =
 "Registered Students: " + students.length;
 
-document.getElementById("totalParticipants").innerText =
-"Exam Participants: " + new Set(results.map(r=>r.student)).size;
-
 document.getElementById("totalTeachers").innerText =
 "Total Teachers: " + teachers.length;
 
-document.getElementById("totalQuestions").innerText =
-"Total Questions: " + questions.length;
+let participants = new Set(
+  results
+    .map(r => r.student_username)
+    .filter(Boolean)
+);
+
+document.getElementById("totalParticipants").innerText =
+"Exam Participants: " + participants.size;
 
 // Count subjects
 let subjects = [...new Set(
@@ -1943,7 +1973,9 @@ showAllQuestionsAudit();
 
 // Count exams
 let uniqueExams = new Set(
-  results.map(r=>r.grade + "-" + r.subject)
+  results
+    .map(r => (r.subject || "").trim())
+    .filter(subject => subject !== "")
 );
 
 document.getElementById("totalExams").innerText =
