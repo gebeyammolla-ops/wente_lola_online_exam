@@ -2443,22 +2443,29 @@ document.getElementById("myQuestionStatistics").innerHTML=html;
     return;
   }
 
-  const {error} = await supabaseClient
+  const {data, error} = await supabaseClient
     .from("questions")
     .delete()
-    .eq("id", q.id);
+    .eq("id", q.id)
+    .select("id");
 
   if(error){
     alert("Delete failed: " + error.message);
+    console.error(error);
+    return;
+  }
+
+  if(!data || data.length === 0){
+    alert("Question was not deleted. Check Supabase DELETE permission (RLS).");
     return;
   }
 
   alert("Question deleted successfully!");
 
+  await loadQuestions();
   await showMyQuestions();
 
 }
-
 
 async function filterTeacherResults(){
 
