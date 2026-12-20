@@ -3659,77 +3659,39 @@ async function deleteParticipant(username){
   
 function filterParticipants(){
 
-let results=JSON.parse(localStorage.getItem("examResults")||"[]");
+  let grade = document.getElementById("participantGradeFilter").value;
+  let subject = document.getElementById("participantSubjectFilter").value;
+  let section = document.getElementById("participantSectionFilter").value;
 
-let grade=document.getElementById("participantGradeFilter").value;
-let subject=document.getElementById("participantSubjectFilter").value;
-let section=document.getElementById("participantSectionFilter").value;
+  let rows = document.querySelectorAll("#participantsTable table tr");
 
-let filtered=results.filter(r=>{
-return (grade==="All"||r.grade===grade)&&
-(subject==="All"||r.subject===subject)&&
-(section==="All"||r.section===section);
-});
+  let no = 0;
 
-let box=document.getElementById("participantsTable");
+  rows.forEach((row, index) => {
 
-let html="<h3>Exam Participants List</h3>";
+    if(index === 0) return;
 
-html+=`
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px">
+    let cells = row.cells;
 
-<select id="participantGradeFilter">
-<option value="All">All Grades</option>
-</select>
+    let rowGrade = cells[3]?.innerText || "";
+    let rowSection = cells[4]?.innerText || "";
 
-<select id="participantSubjectFilter">
-<option value="All">All Subjects</option>
-</select>
+    let show = true;
 
-<select id="participantSectionFilter">
-<option value="All">All Sections</option>
-</select>
+    if(grade !== "All" && rowGrade !== grade) show = false;
+    if(section !== "All" && rowSection !== section) show = false;
 
-<button onclick="filterParticipants()">Filter</button>
-<button onclick="showParticipants()">Close</button>
+    row.style.display = show ? "" : "none";
 
-</div>
-`;
+    if(show){
+      no++;
+      cells[0].innerText = no;
+    }
 
-html+="<table border='1' cellpadding='8' style='border-collapse:collapse;width:100%'>";
-html+="<tr><th>No</th><th>Student</th><th>Grade</th><th>Subject</th><th>Section</th></tr>";
-
-filtered.forEach((r,i)=>{
-html+=`<tr>
-<td>${i+1}</td>
-<td>${r.student||"-"}</td>
-<td>${r.grade||"-"}</td>
-<td>${r.subject||"-"}</td>
-<td>${r.section||"-"}</td>
-</tr>`;
-});
-
-html+="</table>";
-
-box.innerHTML=html;
-
-let gradeSelect=document.getElementById("participantGradeFilter");
-let subjectSelect=document.getElementById("participantSubjectFilter");
-let sectionSelect=document.getElementById("participantSectionFilter");
-
-[...new Set(results.map(r=>r.grade).filter(Boolean))].forEach(g=>{
-gradeSelect.innerHTML+=`<option value="${g}" ${g===grade?"selected":""}>${g}</option>`;
-});
-
-[...new Set(results.map(r=>r.subject).filter(Boolean))].forEach(s=>{
-subjectSelect.innerHTML+=`<option value="${s}" ${s===subject?"selected":""}>${s}</option>`;
-});
-
-[...new Set(results.map(r=>r.section).filter(Boolean))].forEach(s=>{
-sectionSelect.innerHTML+=`<option value="${s}" ${s===section?"selected":""}>${s}</option>`;
-});
+  });
 
 }
+
 
 
   
