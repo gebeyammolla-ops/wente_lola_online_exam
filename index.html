@@ -1707,26 +1707,36 @@ async function showRegisteredStudents(){
     return;
   }
 
-  let html = "<h3>Registered Students List</h3>";
-
-  html += "<table border='1' cellpadding='8' style='border-collapse:collapse;width:100%'>";
-  html += "<tr><th>No</th><th>Username</th><th>Full Name</th><th>Grade</th></tr>";
-
   const { data: students, error } = await supabaseClient
     .from("students")
-    .select("id,username,full_name,grade,enabled");
+    .select("username,full_name,grade,section,sex")
+    .order("full_name", {ascending:true});
 
   if(error){
     alert("Could not load students: " + error.message);
     return;
   }
 
-  students.forEach((s,i)=>{
+  let html = "<h3>Registered Students List</h3>";
+
+  html += "<table border='1' cellpadding='8' style='border-collapse:collapse;width:100%'>";
+  html += `<tr>
+    <th>No</th>
+    <th>Username</th>
+    <th>Full Name</th>
+    <th>Grade</th>
+    <th>Section</th>
+    <th>Sex</th>
+  </tr>`;
+
+  (students || []).forEach((s,i)=>{
     html += `<tr>
       <td>${i+1}</td>
-      <td>${s.username || ""}</td>
-      <td>${s.full_name || ""}</td>
-      <td>${s.grade || ""}</td>
+      <td>${s.username || "-"}</td>
+      <td>${s.full_name || "-"}</td>
+      <td>${s.grade || "-"}</td>
+      <td>${s.section || "-"}</td>
+      <td>${s.sex || "-"}</td>
     </tr>`;
   });
 
@@ -1735,6 +1745,7 @@ async function showRegisteredStudents(){
   box.innerHTML = html;
   box.style.display = "block";
 }
+
 
 
 
