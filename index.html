@@ -3412,7 +3412,7 @@ html+=`
 `;
 
 html+="<table border='1' cellpadding='8' style='border-collapse:collapse;width:100%'>";
-html+="<tr><th>No</th><th>Student</th><th>Grade</th><th>Subject</th><th>Section</th><th>Score</th><th>Date</th></tr>";
+html+="<tr><th>No</th><th>Student</th><th>Grade</th><th>Subject</th><th>Section</th></tr>";
 
 filtered.forEach((r,i)=>{
 html+=`<tr>
@@ -3421,8 +3421,6 @@ html+=`<tr>
 <td>${r.grade||"-"}</td>
 <td>${r.subject||"-"}</td>
 <td>${r.section||"-"}</td>
-<td>${r.score}/${r.total}</td>
-<td>${r.date||"-"}</td>
 </tr>`;
 });
 
