@@ -2058,11 +2058,16 @@ document.getElementById("totalStudents").innerText =
 
 document.getElementById("totalTeachers").innerText =
 "Total Teachers: " + teachers.length;
+let registeredUsernames = new Set(
+  students
+    .map(s => String(s.username || "").trim().toLowerCase())
+    .filter(Boolean)
+);
 
 let participants = new Set(
   results
-    .map(r => r.student_username)
-    .filter(Boolean)
+    .map(r => String(r.student_username || "").trim().toLowerCase())
+    .filter(username => username && registeredUsernames.has(username))
 );
 
 document.getElementById("totalParticipants").innerText =
