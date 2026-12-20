@@ -3632,6 +3632,29 @@ async function showParticipants(){
 
 
 
+async function deleteParticipant(username){
+
+  if(!confirm("Are you sure you want to delete this student?")){
+    return;
+  }
+
+  const {data, error} = await supabaseClient
+    .from("students")
+    .delete()
+    .eq("username", username);
+
+  if(error){
+    alert("Student deletion failed: " + error.message);
+    return;
+  }
+
+  alert("Student deleted successfully!");
+
+  document.getElementById("participantsTable").style.display = "none";
+
+  await showParticipants();
+}
+
 
   
 function filterParticipants(){
