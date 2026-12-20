@@ -1850,7 +1850,7 @@ async function deleteStudent(studentId){
   
 function updateAdminDashboard(){
 
-let questions=JSON.parse(localStorage.getItem("questions")||"[]");
+let questions = window.adminQuestions || [];
 let results=JSON.parse(localStorage.getItem("examResults")||"[]");
 let teachers=JSON.parse(localStorage.getItem("teachers")||"[]");
 let students=JSON.parse(localStorage.getItem("students")||"[]");
@@ -1932,6 +1932,7 @@ document.getElementById("totalExams").innerText=
 function showAllQuestionsAudit(){
 filterAllQuestionsAudit();
 }
+  
 async function filterAllQuestionsAudit(){
 
 const {data, error} = await supabaseClient
@@ -1945,6 +1946,7 @@ if(error){
 }
 
 questions = data || [];
+window.adminQuestions = questions;
 
 let grade = document.getElementById("auditGradeFilter").value;
 let subject = document.getElementById("auditSubjectFilter").value;
