@@ -1932,25 +1932,37 @@ document.getElementById("totalExams").innerText=
 function showAllQuestionsAudit(){
 filterAllQuestionsAudit();
 }
+async function filterAllQuestionsAudit(){
 
-function filterAllQuestionsAudit(){
+const {data, error} = await supabaseClient
+.from("questions")
+.select("*")
+.order("created_at", {ascending:false});
 
-let questions=JSON.parse(localStorage.getItem("questions")||"[]");
+if(error){
+  alert("Failed to load questions: " + error.message);
+  return;
+}
 
-let grade=document.getElementById("auditGradeFilter").value;
-let subject=document.getElementById("auditSubjectFilter").value;
+questions = data || [];
 
-let filtered=questions.map((q,i)=>({...q,originalIndex:i})).filter(q=>{
+let grade = document.getElementById("auditGradeFilter").value;
+let subject = document.getElementById("auditSubjectFilter").value;
 
-return (grade==="All"||q.grade===grade)&&
-(subject==="All"||q.subject===subject);
+let filtered = questions.map((q,i)=>({
+  ...q,
+  originalIndex:i
+})).filter(q=>{
+
+return (grade==="All" || q.grade===grade) &&
+       (subject==="All" || q.subject===subject);
 
 });
 
-let html="";
+let html = "";
 
 if(filtered.length===0){
-html="<p>No questions found.</p>";
+  html="<p>No questions found.</p>";
 }
 
 filtered.forEach((q,i)=>{
