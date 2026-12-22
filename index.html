@@ -2426,8 +2426,7 @@ if(role==="Admin"){
 }
 
 document.getElementById("welcome").innerText =
-"Welcome " + (role==="Student" ? (window.studentFullName || u) : (role==="Admin" ? currentUser : u)) + "!";
-
+"Welcome " + (role==="Student" ? (window.studentFullName || u) : currentUser) + "!";
 if(role==="Admin"){
 
     document.getElementById("adminArea").classList.remove("hidden");
