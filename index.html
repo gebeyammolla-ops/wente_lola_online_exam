@@ -2448,7 +2448,68 @@ if(role==="Admin"){
 
 }
 
+async function changeUserPassword(){
 
+  const newPassword =
+    document.getElementById("newPassword").value;
+
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  const msg = document.getElementById("passwordMsg");
+
+  if(!newPassword || !confirmPassword){
+    msg.innerText = "Please fill both password fields.";
+    return;
+  }
+
+  if(newPassword.length < 8){
+    msg.innerText = "Password must be at least 8 characters.";
+    return;
+  }
+
+  if(newPassword !== confirmPassword){
+    msg.innerText = "Passwords do not match.";
+    return;
+  }
+
+  msg.innerText = "Changing password...";
+
+  const {data, error} =
+    await supabaseClient.functions.invoke(
+      "change-password",
+      {
+        body: { password: newPassword }
+      }
+    );
+
+  if(error || !data || !data.success){
+    msg.innerText =
+      "Password change failed: " +
+      (data?.error || error?.message || "Please try again.");
+    return;
+  }
+
+  msg.innerText = "Password changed successfully!";
+
+  document.getElementById("changePassword").classList.add("hidden");
+
+  document.getElementById("dashboard").classList.remove("hidden");
+
+  document.getElementById("dashTitle").innerText =
+    role + " Dashboard";
+
+  document.getElementById("welcome").innerText =
+    "Welcome " +
+    (role === "Student" ? window.studentFullName : currentUser) + "!";
+
+  if(role === "Student"){
+    document.getElementById("studentArea").classList.remove("hidden");
+  }else if(role === "Teacher"){
+    document.getElementById("staffArea").classList.remove("hidden");
+    await loadExamSettings();
+  }
+}
 
   
 function startExam(){
