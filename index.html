@@ -3870,9 +3870,7 @@ filterStudentExamInfo();
 
 }
 
-
-  
-  async function filterStudentExamInfo(){
+async function filterStudentExamInfo(){
 
 try{
 
@@ -3976,14 +3974,16 @@ dates.sort((a,b)=>new Date(a)-new Date(b));
 let html="";
 
 if(Object.keys(grouped).length===0){
+
 html="<p>No student examination information found.</p>";
+
 }else{
 
 html="<div style='overflow-x:auto'>";
 html+="<table border='1' style='width:100%;border-collapse:collapse;text-align:center'>";
 html+="<thead><tr>";
 
-html+="<th>Action</th>";
+html+="<th>No</th>";
 html+="<th>Full Name</th>";
 html+="<th>Student ID</th>";
 html+="<th>Grade</th>";
@@ -3994,21 +3994,15 @@ dates.forEach(date=>{
 html+="<th>"+date+"</th>";
 });
 
+html+="<th>Action</th>";
+
 html+="</tr></thead><tbody>";
 
-Object.values(grouped).forEach(s=>{
+Object.values(grouped).forEach((s,i)=>{
 
 html+="<tr>";
 
-html+="<td>";
-
-if(s.studentIndex>=0){
-html+=`<button style="background:#dc2626;color:white" onclick="deleteStudentExamInfo(${s.studentIndex})">🗑️ Delete</button>`;
-}else{
-html+=`<button style="background:#dc2626;color:white" onclick='deleteCloudStudentExamInfo(${JSON.stringify(s.studentID)},${JSON.stringify(s.grade)},${JSON.stringify(s.section)},${JSON.stringify(s.subject)})'>🗑️ Delete</button>`;
-}
-
-html+="</td>";
+html+="<td>"+(i+1)+"</td>";
 
 html+="<td>"+s.fullName+"</td>";
 html+="<td>"+s.studentID+"</td>";
@@ -4028,20 +4022,35 @@ html+="<td>"+dayResults.map(r=>
 }
 });
 
+html+="<td>";
+
+if(s.studentIndex>=0){
+html+=`<button style="background:#dc2626;color:white" onclick="deleteStudentExamInfo(${s.studentIndex})">🗑️ Delete</button>`;
+}else{
+html+=`<button style="background:#dc2626;color:white" onclick='deleteCloudStudentExamInfo(${JSON.stringify(s.studentID)},${JSON.stringify(s.grade)},${JSON.stringify(s.section)},${JSON.stringify(s.subject)})'>🗑️ Delete</button>`;
+}
+
+html+="</td>";
+
 html+="</tr>";
+
 });
 
 html+="</tbody></table></div>";
+
 }
 
 document.getElementById("teacherStudentExamInfoTable").innerHTML=html;
 
 }catch(error){
+
 console.error(error);
 alert("Teacher results error: "+error.message);
+
 }
 
 }
+
 
 
 
