@@ -2233,7 +2233,6 @@ document.getElementById("allQuestionsAuditList").innerHTML=html;
 
   
 function resetAdminPassword(){
-
 localStorage.removeItem("adminPassword");
 
 document.getElementById("resetAdminMsg").innerText=
@@ -2264,6 +2263,7 @@ document.getElementById("newAdminPassword").value="";
 
   
 async function login(){
+  
 let u=document.getElementById("username").value.trim();
   currentUser=u;
 let p=document.getElementById("password").value;
