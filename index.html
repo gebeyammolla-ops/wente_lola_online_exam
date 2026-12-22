@@ -390,11 +390,47 @@ footer {
 <body>
 
 <header style="padding:0;background:#123b70;text-align:center;">
-<img src="./file_00000000d4d08210ba25830a8416dd18 (1).png"
-alt="Wonte Lola Secondary School Banner"
-style="width:100%;height:auto;display:block;">
-  
+
+  <img src="./file_00000000d4d08210ba25830a8416dd18 (1).png"
+  alt="Wonte Lola Secondary School Banner"
+  style="width:100%;height:auto;display:block;">
+
+  <div style="
+    background:#123b70;
+    color:white;
+    padding:12px 0;
+    overflow:hidden;
+    white-space:nowrap;
+    border-top:2px solid #ffffff;
+    border-bottom:2px solid #ffffff;
+  ">
+
+    <div style="
+      display:inline-block;
+      animation:schoolScroll 25s linear infinite;
+      font-size:20px;
+      font-weight:bold;
+    ">
+      Welcome to Wonte Lola Secondary School Online Examination System!
+      &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+      እንኳን ወደ ወንቴ ሎላ ሁለተኛ ደረጃ ትምህርት ቤት የኦንላይ ፈተና ስርዓት በደህና መጡ !
+      &nbsp;&nbsp;&nbsp; | &nbsp;&nbsp;&nbsp;
+    </div>
+
+  </div>
+
 </header>
+
+<style>
+@keyframes schoolScroll {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+</style>
 
 <style>
 #schoolMenu {
