@@ -2479,7 +2479,7 @@ async function changeUserPassword(){
 
   const {data, error} =
     await supabaseClient.functions.invoke(
-      "change-password",
+      "smooth-handler",
       {
         body: { password: newPassword }
       }
