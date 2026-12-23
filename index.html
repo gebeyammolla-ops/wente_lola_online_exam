@@ -2355,6 +2355,54 @@ function showForgotPassword(){
 
 }
 
+
+  
+async function sendTeacherResetRequest(){
+
+  const username = document.getElementById("resetTeacherUsername").value.trim();
+  const phone = document.getElementById("resetTeacherPhone").value.trim();
+  const msg = document.getElementById("resetRequestMsg");
+
+  if(!username || !phone){
+    msg.innerText = "Please enter username and phone number.";
+    return;
+  }
+
+  msg.innerText = "Sending request...";
+
+  try {
+
+    const response = await fetch(
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/rapid-handler",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          username: username,
+          phone: phone
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if(!response.ok || !result.success){
+      msg.innerText = result.error || "Request failed.";
+      return;
+    }
+
+    msg.innerText = result.message;
+
+  } catch(error) {
+
+    msg.innerText = "Connection error: " + error.message;
+
+  }
+}
+  
   
 async function login(){
   
