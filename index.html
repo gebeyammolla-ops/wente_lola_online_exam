@@ -873,7 +873,13 @@ function toggleSchoolSection(sectionId, button) {
 
       <button onclick="login()">Login</button>
 
-      <button onclick="goHome()">← Back</button>
+<button id="forgotPasswordBtn"
+onclick="showForgotPassword()"
+style="background:#e3f2fd;color:#123b70;">
+Forgot Password?
+</button>
+
+<button onclick="goHome()">← Back</button>
 
       <p id="msg"></p>
 
@@ -909,49 +915,6 @@ function toggleSchoolSection(sectionId, button) {
       </div>
     </div>
   </div>
-
-</div>
-
-
-
-<div class="box hidden" id="login">
-
-<h2 id="loginTitle"></h2>
-
-<p>Please enter your login credentials</p>
-
-<input id="username"
-placeholder="Enter Username"
-autocomplete="username">
-
-<div style="position:relative;">
-  <input id="password"
-  type="password"
-  placeholder="Enter Password"
-  autocomplete="current-password"
-  style="width:100%;box-sizing:border-box;padding-right:45px;">
-
-  <span onclick="togglePassword()"
-  style="position:absolute;right:15px;top:50%;transform:translateY(-50%);cursor:pointer;">
-  👁️
-  </span>
-</div>
-
-<button onclick="login()">
-Login
-</button>
-
-<button id="forgotPasswordBtn"
-onclick="showForgotPassword()"
-style="background:#e3f2fd;color:#123b70;">
-Forgot Password?
-</button>
-
-<button onclick="goHome()">
-← Back
-</button>
-
-<p id="msg"></p>
 
 </div>
 
