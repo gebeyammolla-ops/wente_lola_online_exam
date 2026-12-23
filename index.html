@@ -2587,7 +2587,7 @@ async function decideTeacherReset(requestId, decision){
   }
 }
 
-function showTeacherResetComplete(){
+async function showTeacherResetComplete(){
 
   document.getElementById("forgotPasswordForm")
     .classList.add("hidden");
@@ -2595,7 +2595,53 @@ function showTeacherResetComplete(){
   document.getElementById("teacherResetCompleteForm")
     .classList.remove("hidden");
 
+  const msg = document.getElementById("completeResetMsg");
+
+  const requestToken = sessionStorage.getItem(
+    "teacherResetRequestToken"
+  );
+
+  if(!requestToken){
+    msg.innerText =
+      "Reset request information not found. Please submit a new request.";
+    return;
+  }
+
+  msg.innerText = "Checking Admin approval...";
+
+  try {
+
+    const response = await fetch(
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/teacher-reset-check",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          requestToken: requestToken
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if(!response.ok || !result.success){
+      msg.innerText = result.error || "Approval not confirmed.";
+      return;
+    }
+
+    msg.innerText =
+      "Admin approved your request. You may continue.";
+
+  } catch(error) {
+
+    msg.innerText = "Connection error: " + error.message;
+
+  }
 }
+
 
 
 async function completeTeacherPasswordReset(){
