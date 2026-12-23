@@ -933,11 +933,41 @@ autocomplete="username">
 Login
 </button>
 
+<button id="forgotPasswordBtn"
+onclick="showForgotPassword()"
+style="background:#e3f2fd;color:#123b70;">
+Forgot Password?
+</button>
+
 <button onclick="goHome()">
 ← Back
 </button>
 
 <p id="msg"></p>
+
+</div>
+
+  <div class="box hidden" id="forgotPasswordForm">
+
+<h2>🔑 Teacher Forgot Password</h2>
+
+<p>Enter your registered username and phone number.</p>
+
+<label>Teacher Username</label>
+<input id="resetTeacherUsername" placeholder="Enter Username">
+
+<label>Registered Phone Number</label>
+<input id="resetTeacherPhone" type="tel" placeholder="Enter Phone Number">
+
+<button onclick="sendTeacherResetRequest()">
+Submit Reset Request
+</button>
+
+<button onclick="goHome()">
+← Back
+</button>
+
+<p id="resetRequestMsg"></p>
 
 </div>
 
@@ -2310,6 +2340,20 @@ document.getElementById("newAdminPassword").value="";
 
 }
 
+
+  
+function showForgotPassword(){
+
+  if(role !== "Teacher"){
+    alert("Forgot Password is for Teachers only.");
+    return;
+  }
+
+  document.getElementById("login").classList.add("hidden");
+
+  document.getElementById("forgotPasswordForm").classList.remove("hidden");
+
+}
 
   
 async function login(){
