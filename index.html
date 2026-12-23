@@ -934,11 +934,49 @@ Forgot Password?
 Submit Reset Request
 </button>
 
+    <button onclick="showTeacherResetComplete()"
+style="background:#e3f2fd;color:#123b70;">
+Already have a Reset Code? Change Password
+</button>
+
 <button onclick="goHome()">
 ← Back
 </button>
 
 <p id="resetRequestMsg"></p>
+
+</div>
+  <div class="box hidden" id="teacherResetCompleteForm">
+
+  <h2>🔐 Reset Teacher Password</h2>
+
+  <p>Enter your username, reset code and new password.</p>
+
+  <label>Teacher Username</label>
+  <input id="completeResetUsername"
+  placeholder="Enter Username">
+
+  <label>Reset Code</label>
+  <input id="completeResetCode"
+  placeholder="Enter Reset Code">
+
+  <label>New Password</label>
+  <input id="completeResetPassword"
+  type="password"
+  placeholder="Enter New Password">
+
+  <label>Confirm New Password</label>
+  <input id="completeResetConfirm"
+  type="password"
+  placeholder="Confirm New Password">
+
+  <button onclick="completeTeacherPasswordReset()">
+    Change Password
+  </button>
+
+  <button onclick="goHome()">← Back</button>
+
+  <p id="completeResetMsg"></p>
 
 </div>
 
@@ -2540,6 +2578,89 @@ async function decideTeacherReset(requestId, decision){
 
   }
 }
+
+function showTeacherResetComplete(){
+
+  document.getElementById("forgotPasswordForm")
+    .classList.add("hidden");
+
+  document.getElementById("teacherResetCompleteForm")
+    .classList.remove("hidden");
+
+}
+
+
+async function completeTeacherPasswordReset(){
+
+  const username = document
+    .getElementById("completeResetUsername").value.trim();
+
+  const resetCode = document
+    .getElementById("completeResetCode").value.trim();
+
+  const newPassword = document
+    .getElementById("completeResetPassword").value;
+
+  const confirmPassword = document
+    .getElementById("completeResetConfirm").value;
+
+  const msg = document.getElementById("completeResetMsg");
+
+  if(!username || !resetCode || !newPassword || !confirmPassword){
+    msg.innerText = "Please complete all fields.";
+    return;
+  }
+
+  if(newPassword !== confirmPassword){
+    msg.innerText = "Passwords do not match.";
+    return;
+  }
+
+  if(newPassword.length < 8){
+    msg.innerText = "Password must contain at least 8 characters.";
+    return;
+  }
+
+  msg.innerText = "Changing password...";
+
+  try {
+
+    const response = await fetch(
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/teacher-reset-complete",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          username: username,
+          resetCode: resetCode,
+          newPassword: newPassword
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if(!response.ok || !result.success){
+      msg.innerText = result.error || "Password reset failed.";
+      return;
+    }
+
+    msg.innerText = result.message;
+
+    document.getElementById("completeResetCode").value = "";
+    document.getElementById("completeResetPassword").value = "";
+    document.getElementById("completeResetConfirm").value = "";
+
+  } catch(error) {
+
+    msg.innerText = "Connection error: " + error.message;
+
+  }
+}
+  
 
   
   
