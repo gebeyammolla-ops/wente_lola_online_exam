@@ -2517,7 +2517,20 @@ async function decideTeacherReset(requestId, decision){
       return;
     }
 
-    alert(result.message);
+    if(decision === "approve" && result.resetCode){
+
+  alert(
+    result.message +
+    "\n\nTEACHER RESET CODE:\n" +
+    result.resetCode +
+    "\n\nThis code expires in 30 minutes. Share it only with the verified teacher."
+  );
+
+} else {
+
+  alert(result.message);
+
+}
 
     loadTeacherResetRequests();
 
