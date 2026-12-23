@@ -1259,7 +1259,22 @@ style="background:#e3f2fd;padding:18px;border-radius:12px;margin-bottom:18px">
 
 <hr>
 </div>
+<hr>
 
+<button onclick="document.getElementById('teacherResetRequests').classList.toggle('hidden'); loadTeacherResetRequests()">
+🔑 Teacher Password Reset Requests
+</button>
+
+<div id="teacherResetRequests" class="hidden"
+style="background:#e8f5e9;padding:18px;border-radius:12px;margin-bottom:18px">
+
+<h3>Teacher Password Reset Requests</h3>
+
+<div id="teacherResetRequestsList">
+Loading...
+</div>
+
+</div>
 
   <button onclick="document.getElementById('adminSecurity').classList.toggle('hidden')">
 🔐 Admin Security
