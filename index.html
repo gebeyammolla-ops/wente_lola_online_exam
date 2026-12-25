@@ -1321,6 +1321,21 @@ Loading...
 
 </div>
 
+  <button onclick="document.getElementById('studentResetRequests').classList.toggle('hidden'); loadStudentResetRequests()">
+🔑 Student Password Reset Requests
+</button>
+
+<div id="studentResetRequests" class="hidden"
+style="background:#e3f2fd;padding:18px;border-radius:12px;margin-bottom:18px">
+
+<h3>Student Password Reset Requests</h3>
+
+<div id="studentResetRequestsList">
+Loading...
+</div>
+
+</div>
+
   <button onclick="document.getElementById('adminSecurity').classList.toggle('hidden')">
 🔐 Admin Security
 </button>
@@ -2529,6 +2544,67 @@ container.appendChild(card);
   }
 }
 
+async function loadStudentResetRequests() {
+  const list = document.getElementById("studentResetRequestsList");
+
+  list.innerHTML = "Loading...";
+
+  try {
+    const { data: sessionData } =
+      await supabaseClient.auth.getSession();
+
+    const token = sessionData.session?.access_token;
+
+    if (!token) {
+      list.innerHTML = "Please login again.";
+      return;
+    }
+
+    const response = await fetch(
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/student-reset-list",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token,
+          "apikey": SUPABASE_KEY
+        }
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Failed to load requests");
+    }
+
+    if (!result.requests || result.requests.length === 0) {
+      list.innerHTML = "No pending student reset requests.";
+      return;
+    }
+
+    list.innerHTML = result.requests.map(r => `
+      <div style="background:white;padding:12px;margin:10px 0;border-radius:8px">
+        <b>Username:</b> ${r.username}<br>
+        <b>Phone:</b> ${r.phone}<br>
+        <b>Date:</b> ${new Date(r.created_at).toLocaleString()}<br><br>
+
+        <button onclick="decideStudentReset('${r.id}','approve')">
+          Approve
+        </button>
+
+        <button onclick="decideStudentReset('${r.id}','reject')">
+          Reject
+        </button>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    console.error(error);
+    list.innerHTML = error.message;
+  }
+}
+  
 
   
 async function decideTeacherReset(requestId, decision){
@@ -2598,6 +2674,58 @@ async function decideTeacherReset(requestId, decision){
 
   }
 }
+
+
+async function decideStudentReset(requestId, decision) {
+  const action = decision === "approve" ? "Approve" : "Reject";
+
+  if (!confirm(action + " this student password reset request?")) {
+    return;
+  }
+
+  try {
+    const { data: sessionData } =
+      await supabaseClient.auth.getSession();
+
+    const token = sessionData.session?.access_token;
+
+    if (!token) {
+      alert("Please login again.");
+      return;
+    }
+
+    const response = await fetch(
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/smooth-responder",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + token,
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          requestId: requestId,
+          decision: decision
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Request failed");
+    }
+
+    alert(result.message);
+    loadStudentResetRequests();
+
+  } catch (error) {
+    console.error(error);
+    alert(error.message);
+  }
+}
+
+  
 
 async function showTeacherResetComplete(){
 
