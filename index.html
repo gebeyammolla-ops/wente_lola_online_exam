@@ -946,6 +946,76 @@ Already have a Reset Code? Change Password
 <p id="resetRequestMsg"></p>
 
 </div>
+
+<div class="box hidden" id="studentForgotPasswordForm">
+
+  <h2>🔑 Student Forgot Password</h2>
+
+  <p>Enter your registered username and phone number.</p>
+
+  <label>Student Username</label>
+  <input id="studentForgotUsername"
+         placeholder="Enter Username">
+
+  <label>Registered Phone Number</label>
+  <input id="studentForgotPhone"
+         type="tel"
+         placeholder="Enter Phone Number">
+
+  <button onclick="requestStudentPasswordReset()">
+    Submit Reset Request
+  </button>
+
+  <button onclick="showStudentResetComplete()"
+          style="background:#e3f2fd;color:#123b70;">
+    Already have a Reset Code? Change Password
+  </button>
+
+  <button onclick="goHome()">
+    ← Back
+  </button>
+
+  <p id="studentForgotMsg"></p>
+
+</div>
+
+
+<div class="box hidden" id="studentResetCompleteForm">
+
+  <h2>🔐 Student Reset Password</h2>
+
+  <p>Your reset code will be delivered after Admin approval.</p>
+
+  <label>Reset Code</label>
+  <input id="studentResetCode"
+         placeholder="Enter Reset Code">
+
+  <label>New Password</label>
+  <input id="studentNewPassword"
+         type="password"
+         placeholder="Enter New Password">
+
+  <label>Confirm New Password</label>
+  <input id="studentConfirmPassword"
+         type="password"
+         placeholder="Confirm New Password">
+
+  <button onclick="completeStudentPasswordReset()">
+    Change Password
+  </button>
+
+  <button onclick="
+    document.getElementById('studentResetCompleteForm').classList.add('hidden');
+    document.getElementById('studentForgotPasswordForm').classList.remove('hidden');
+  ">
+    ← Back
+  </button>
+
+  <p id="studentResetCompleteMsg"></p>
+
+</div>
+  
+  
   <div class="box hidden" id="teacherResetCompleteForm">
 
   <h2>🔐 Reset Teacher Password</h2>
@@ -2455,6 +2525,188 @@ async function sendTeacherResetRequest(){
 }
 
 
+async function requestStudentPasswordReset(){
+
+  const username =
+    document.getElementById("studentForgotUsername").value.trim();
+
+  const phone =
+    document.getElementById("studentForgotPhone").value.trim();
+
+  const msg =
+    document.getElementById("studentForgotMsg");
+
+  if(!username || !phone){
+    msg.innerText = "Please enter username and phone number.";
+    return;
+  }
+
+  msg.innerText = "Sending reset request...";
+
+  try{
+
+    const response = await fetch(
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/student-reset-request",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          username: username,
+          phone: phone
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if(!response.ok){
+      throw new Error(result.error || "Request failed.");
+    }
+
+    window.studentResetRequestToken = result.requestToken;
+
+    msg.innerText =
+      "Reset request sent. Admin verification is required.";
+
+  }catch(error){
+
+    console.error(error);
+    msg.innerText = error.message;
+
+  }
+}
+
+
+function showStudentResetComplete(){
+
+  if(!window.studentResetRequestToken){
+    alert("Please submit a reset request first.");
+    return;
+  }
+
+  document.getElementById("studentForgotPasswordForm").classList.add("hidden");
+  document.getElementById("studentResetCompleteForm").classList.remove("hidden");
+
+  deliverStudentResetCode();
+}
+
+
+async function deliverStudentResetCode(){
+
+  const msg = document.getElementById("studentResetCompleteMsg");
+  msg.innerText = "Checking Admin approval...";
+
+  try{
+
+    const response = await fetch(
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/super-function",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          requestToken: window.studentResetRequestToken
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if(!response.ok){
+      throw new Error(result.error || "Reset code is not ready.");
+    }
+
+    document.getElementById("studentResetCode").value =
+      result.resetCode;
+
+    msg.innerText = "Reset code received. Enter your new password.";
+
+  }catch(error){
+
+    msg.innerText = error.message;
+
+  }
+}
+
+
+async function completeStudentPasswordReset(){
+
+  const resetCode =
+    document.getElementById("studentResetCode").value.trim();
+
+  const newPassword =
+    document.getElementById("studentNewPassword").value;
+
+  const confirmPassword =
+    document.getElementById("studentConfirmPassword").value;
+
+  const msg =
+    document.getElementById("studentResetCompleteMsg");
+
+  if(!resetCode || !newPassword || !confirmPassword){
+    msg.innerText = "Please fill all fields.";
+    return;
+  }
+
+  if(newPassword.length < 8){
+    msg.innerText = "Password must be at least 8 characters.";
+    return;
+  }
+
+  if(newPassword !== confirmPassword){
+    msg.innerText = "Passwords do not match.";
+    return;
+  }
+
+  msg.innerText = "Changing password...";
+
+  try{
+
+    const response = await fetch(
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/hyper-function",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          requestToken: window.studentResetRequestToken,
+          resetCode: resetCode,
+          newPassword: newPassword
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if(!response.ok){
+      throw new Error(result.error || "Password reset failed.");
+    }
+
+    msg.innerText = "Password changed successfully!";
+
+    window.studentResetRequestToken = null;
+
+    document.getElementById("studentNewPassword").value = "";
+    document.getElementById("studentConfirmPassword").value = "";
+    document.getElementById("studentResetCode").value = "";
+
+  }catch(error){
+
+    msg.innerText = error.message;
+
+  }
+}
+
+
+  
+  
 
 async function loadTeacherResetRequests(){
 
