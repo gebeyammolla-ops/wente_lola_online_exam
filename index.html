@@ -2380,14 +2380,22 @@ document.getElementById("newAdminPassword").value="";
   
 function showForgotPassword(){
 
-  if(role !== "Teacher"){
-    alert("Forgot Password is for Teachers only.");
-    return;
-  }
-
   document.getElementById("login").classList.add("hidden");
 
-  document.getElementById("forgotPasswordForm").classList.remove("hidden");
+  if(role === "Teacher"){
+
+    document.getElementById("forgotPasswordForm").classList.remove("hidden");
+
+  }else if(role === "Student"){
+
+    document.getElementById("studentForgotPasswordForm").classList.remove("hidden");
+
+  }else{
+
+    alert("Please select Student or Teacher login.");
+    document.getElementById("login").classList.remove("hidden");
+
+  }
 
 }
 
@@ -2561,7 +2569,7 @@ async function loadStudentResetRequests() {
     }
 
     const response = await fetch(
-      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/student-reset-list",
+      "https://awxabgwdvgzchrpnycbl.supabase.co/functions/v1/smart-function",
       {
         method: "POST",
         headers: {
