@@ -1284,6 +1284,10 @@ style="background:#e3f2fd;padding:18px;border-radius:12px;margin-bottom:18px">
 
 <label>Student Section</label>
 <input id="studentRegSection" placeholder="Enter section (e.g. A)">
+  <label>Student Phone Number</label>
+<input id="studentRegPhone"
+type="tel"
+placeholder="Enter phone number">
 
 <label>Sex</label>
 <select id="studentSex">
@@ -1298,6 +1302,8 @@ style="background:#e3f2fd;padding:18px;border-radius:12px;margin-bottom:18px">
 
 <hr>
 </div>
+
+  
 <hr>
 
 <button onclick="document.getElementById('teacherResetRequests').classList.toggle('hidden'); loadTeacherResetRequests()">
@@ -1844,6 +1850,7 @@ async function addStudent() {
   const gradeInput = form.querySelector("#studentRegGrade");
   const sectionInput = form.querySelector("#studentRegSection");
   const sexInput = form.querySelector("#studentSex");
+  const phoneInput = form.querySelector("#studentRegPhone");
 
   const fullname = fullnameInput.value.trim();
   const username = usernameInput.value.trim();
@@ -1851,8 +1858,10 @@ async function addStudent() {
   const grade = gradeInput.value;
   const section = sectionInput.value.trim();
   const sex = sexInput.value;
+  const phone = phoneInput.value.trim();
 
-  if (!fullname || !username || !password || !grade || !section || !sex) {
+  if (!fullname || !username || !password || !grade ||
+      !section || !sex || !phone) {
     alert("Please fill in all student information.");
     return;
   }
@@ -1883,7 +1892,8 @@ async function addStudent() {
           password: password,
           grade: grade,
           section: section,
-          sex: sex
+          sex: sex,
+          phone: phone
         })
       }
     );
@@ -1906,6 +1916,7 @@ async function addStudent() {
     passwordInput.value = "";
     sectionInput.value = "";
     sexInput.value = "";
+    phoneInput.value = "";
 
     alert("Student Registered Successfully!");
 
@@ -1919,6 +1930,7 @@ async function addStudent() {
 
   }
 }
+
 
 
 
