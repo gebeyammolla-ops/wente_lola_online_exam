@@ -3563,7 +3563,7 @@ async function loadQuestions(){
   const { data, error } = await supabaseClient
     .from("questions")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: true });
 
   if(error){
     console.error("Load questions error:", error);
@@ -3574,6 +3574,8 @@ async function loadQuestions(){
 
   localStorage.setItem("questions", JSON.stringify(questions));
 }
+
+
 
 
 async function showMyQuestions(){
