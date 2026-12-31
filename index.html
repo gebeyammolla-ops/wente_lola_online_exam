@@ -2454,57 +2454,85 @@ document.getElementById("totalExams").innerText =
 function showAllQuestionsAudit(){
 filterAllQuestionsAudit();
 }
-  
-async function filterAllQuestionsAudit(){
+  async function filterAllQuestionsAudit(){
 
-const {data, error} = await supabaseClient
-.from("questions")
-.select("*")
-.order("created_at", {ascending:false});
+  const {data, error} = await supabaseClient
+    .from("questions")
+    .select("*")
+    .order("created_at", {ascending:false});
 
-if(error){
-  alert("Failed to load questions: " + error.message);
-  return;
-}
+  if(error){
+    alert("Failed to load questions: " + error.message);
+    return;
+  }
 
-questions = data || [];
-window.adminQuestions = questions;
+  questions = data || [];
+  window.adminQuestions = questions;
 
-let grade = document.getElementById("auditGradeFilter").value;
-let subject = document.getElementById("auditSubjectFilter").value;
+  let grade =
+    document.getElementById("auditGradeFilter").value;
 
-let filtered = questions.map((q,i)=>({
-  ...q,
-  originalIndex:i
-})).filter(q=>{
+  let subject =
+    document.getElementById("auditSubjectFilter").value;
 
-return (grade==="All" || q.grade===grade) &&
-       (subject==="All" || q.subject===subject);
+  let filtered = questions.map((q,i)=>({
+    ...q,
+    originalIndex:i
+  })).filter(q=>{
 
-});
+    return (grade==="All" || q.grade===grade) &&
+           (subject==="All" || q.subject===subject);
 
-let html = "";
+  });
 
-if(filtered.length===0){
-  html="<p>No questions found.</p>";
-}
+  let html = "";
 
-filtered.forEach((q,i)=>{
+  if(filtered.length===0){
+    html="<p>No questions found.</p>";
+  }
 
-html+=`
-<div style="background:white;padding:10px;margin:8px;border:1px solid #ccc">
-<b>${i+1}. ${q.question}</b><br>
-Grade: ${q.grade}<br>
-Subject: ${q.subject}<br>
-Teacher: ${q.teacher||"Unknown"}<br>
-<button onclick="deleteQuestion(${q.originalIndex})">
-Delete This Question
-</button>
-</div>`;
+  filtered.forEach((q,i)=>{
 
-});
+    html+=`
+    <div style="
+      background:white;
+      padding:15px;
+      margin:12px 0;
+      border:1px solid #ccc;
+      border-radius:10px;
+      box-sizing:border-box;
+      overflow-wrap:anywhere;
+    ">
 
-document.getElementById("allQuestionsAuditList").innerHTML=html;
+      Grade: ${q.grade || ""}<br>
+      Subject: ${q.subject || ""}<br>
+      Teacher: ${q.teacher || "Unknown"}<br>
+
+      <br>
+
+      <b>${i+1}. ${q.question || ""}</b><br><br>
+
+      Option A: ${q.option_a || q.A || ""}<br>
+      Option B: ${q.option_b || q.B || ""}<br>
+      Option C: ${q.option_c || q.C || ""}<br>
+      Option D: ${q.option_d || q.D || ""}<br>
+
+      <br>
+
+      <b>Correct Answer: ${q.correct || ""}</b>
+
+      <br><br>
+
+      <button onclick="deleteQuestion(${q.originalIndex})">
+        Delete This Question
+      </button>
+
+    </div>
+    `;
+
+  });
+
+  document.getElementById("allQuestionsAuditList").innerHTML=html;
 
 }
 
