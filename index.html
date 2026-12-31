@@ -921,25 +921,28 @@ function toggleSchoolSection(sectionId, button) {
   <!-- CENTER: LOGIN -->
   <div class="login-center">
 
-    <div class="box" id="home">
+   <div class="box" id="home">
 
-      <h2>Welcome to Wonte Lola Secondary School</h2>
+  <h2>Welcome to Wonte Lola Secondary School</h2>
 
-      <p>Select your account type to continue</p>
+  <p>Select your account type to continue</p>
 
-      <button onclick="showLogin('Admin')">
-      👨‍💼 Admin Login
-      </button>
+  <button onclick="showLogin('Admin', this)">
+    👨‍💼 Admin Login
+  </button>
+  <div id="adminLoginSlot"></div>
 
-      <button onclick="showLogin('Teacher')">
-      👨‍🏫 Teacher Login
-      </button>
+  <button onclick="showLogin('Teacher', this)">
+    👨‍🏫 Teacher Login
+  </button>
+  <div id="teacherLoginSlot"></div>
 
-      <button onclick="showLogin('Student')">
-      🎓 Student Login
-      </button>
+  <button onclick="showLogin('Student', this)">
+    🎓 Student Login
+  </button>
+  <div id="studentLoginSlot"></div>
 
-    </div>
+</div> 
 
     <div class="box hidden" id="login">
 
@@ -1767,12 +1770,34 @@ let examAnswers = {};
 
   let editingQuestionIndex = -1;
 let role="";
-function showLogin(r){
 
-role=r;
-document.getElementById("home").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
-document.getElementById("loginTitle").innerText=r+" Login";
+  
+function showLogin(r, btn){
+
+  role = r;
+
+  const loginBox = document.getElementById("login");
+
+  const slots = [
+    "adminLoginSlot",
+    "teacherLoginSlot",
+    "studentLoginSlot"
+  ];
+
+  slots.forEach(id => {
+    document.getElementById(id).innerHTML = "";
+  });
+
+  const slotId =
+    r === "Admin" ? "adminLoginSlot" :
+    r === "Teacher" ? "teacherLoginSlot" :
+    "studentLoginSlot";
+
+  document.getElementById(slotId).appendChild(loginBox);
+
+  loginBox.classList.remove("hidden");
+
+  document.getElementById("loginTitle").innerText = r + " Login";
 }
 
 
