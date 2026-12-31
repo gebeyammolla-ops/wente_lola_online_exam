@@ -3623,10 +3623,13 @@ async function showMyQuestions(){
       let questionIndex =
         questions.findIndex(x => x.id === q.id);
 
-      html += `<p><b>${i + 1}. ${q.question}</b><br>`;
+      html += `<p>`;
       html += `Grade: ${q.grade}<br>`;
       html += `Subject: ${q.subject}<br>`;
       html += `Exam Name: ${q.exam_name || q.examName || ""}<br>`;
+
+      html += `<b>${i + 1}. ${q.question}</b><br>`;
+
       html += `Option A: ${q.option_a || q.A || ""}<br>`;
       html += `Option B: ${q.option_b || q.B || ""}<br>`;
       html += `Option C: ${q.option_c || q.C || ""}<br>`;
