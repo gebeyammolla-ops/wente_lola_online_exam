@@ -4252,7 +4252,7 @@ let instructionsHTML = instructions
 document.getElementById("examQuestions").innerHTML =
 "<h3>Exam Instructions</h3>" +
 instructionsHTML +
-"<h3>Questions begin in: <span id='instructionCountdown'>03:00</span></h3>";
+"<h3>Questions begin in: <span id='instructionCountdown'>01:30</span></h3>";
 
 document.getElementById("timer").innerText = "";
 
@@ -4262,7 +4262,7 @@ document.getElementById("submitExamBtn").style.display = "none";
 
 clearInterval(window.instructionInterval);
 
-let remaining = 180;
+let remaining = 90;
 
 window.instructionInterval = setInterval(function(){
 
